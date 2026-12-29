@@ -1,0 +1,57 @@
+# Pack format
+
+The dictionary is a SQLite database, compressed with gzip for download. Its schema is
+`linguawiki.compact.v1`, written by `tools/build_compact_pack.py`.
+
+## Layout
+
+| Table | Content |
+|---|---|
+| `word` | One row per headword, sorted, without secondary index. `plain` is the normalized spelling without Polish letters, `marks` says where they were, `exact` is filled only when capitals or spaces differ. `entries` lists entry numbers, part of speech and edition as varints. |
+| `article` | Consecutive entries in 64 KiB blocks, their lengths and their links: paradigm, supplement, flags, gaps. |
+| `paradigm`, `extra` | Reference paradigms and supplementary noun forms, also in 64 KiB blocks. |
+| `surface` | Supplementary form to headwords. |
+| `meta` | Schema, attribution, licences and the list of parts of speech. |
+
+In `article`, the lowest flag bit means that the source records no plural.
+
+Numbers written as varints use seven bits per byte, lowest first. Text in blocks is UTF-8
+JSON compressed with zlib. An article may have `senses`, `forms`, `pronunciations`,
+`translations`, `features` and `etymology`. Absent fields are empty. Each item of `senses`
+has a `definition`, and usually examples and labels.
+
+[`read_pack.py`](../read_pack.py) reads the format in about a hundred lines, with the standard
+library only:
+
+```bash
+python3 read_pack.py build/polish/polish.sqlite kot
+python3 read_pack.py build/polish/polish.sqlite kot --json
+```
+
+## Marks in the tables
+
+- `*` follows a form built by rule or analogy. It disappears when one source records
+  the same form in the same cell.
+- `†` follows a form that SGJP accepts and the Wiktionary table does not have.
+- `—` fills the plural of an entry whose source records none, with a note below.
+- `…` still means missing data.
+
+## Columns of supplement.csv
+
+| Column | Meaning |
+|---|---|
+| `id` | Record number in the base pack |
+| `lema`, `edicao` | Headword and edition |
+| `numero`, `caso` | Number and case |
+| `forma`, `uso` | Form and usage label |
+| `origem` | Where the form came from |
+
+| `origem` begins with | Origin |
+|---|---|
+| `direct`, `consensus` | SGJP or PoliMorf paradigm that agrees with the article |
+| `20261213`, inside quotes | SGJP or PoliMorf of 2026-12-13 |
+| `linked` | SGJP paradigm linked to the same noun in the other edition |
+| `xml` | Pages of inflected forms that point to the headword |
+| `rule`, `family`, `identity` | Rule or analogy. These get an asterisk |
+| `title` | The headword itself, as nominative |
+| anything else | Name of the SGJP paradigm used |

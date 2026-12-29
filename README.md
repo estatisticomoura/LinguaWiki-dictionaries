@@ -1,14 +1,65 @@
 # LinguaWiki dictionaries
 
-This repository distributes monolingual offline dictionary packages for
-LinguaWiki. The application is an independent project. The Wikimedia
-Foundation does not endorse or operate it.
+Free offline dictionaries built from Wiktionary, with everything needed to understand,
+check and repeat how they were made. They are used by the LinguaWiki app for Android, but
+each one is an ordinary SQLite file that any program can read.
 
-The [dictionary release](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/v0.6.0-prototype)
-contains English, Polish and Portuguese packages. Download them through
-**Settings → Languages & dictionaries** in the LinguaWiki app.
+*Resumo em português: [docs/RESUMO.pt.md](docs/RESUMO.pt.md).*
 
-Release assets include compressed SQLite databases, package manifests,
-SHA-256 checksums and attribution notices. Contributors to the respective
-Wiktionary editions are credited in the data notices. The dictionary data
-is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+LinguaWiki is an independent project by Caio Moura Quina. The Wikimedia Foundation does
+not operate or endorse it.
+
+## Dictionaries
+
+| Dictionary | Definitions in | Download | Made by |
+|---|---|---|---|
+| Polish | Polish and English | [pl-hybrid-3445b634be24efa9](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/pl-hybrid-3445b634be24efa9) | The process described here |
+| English, Portuguese | The same language | [v0.6.0-prototype](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/v0.6.0-prototype) | [A simpler conversion](docs/REPRODUCE.md#english-and-portuguese) |
+
+These are prototypes. Read [what was measured and what was not](docs/QUALITY.md) before
+relying on them.
+
+## Rebuild the Polish dictionary
+
+You need Linux, Python 3.11 or newer and about 2 GB of free space.
+
+```bash
+git clone https://github.com/estatisticomoura/LinguaWiki-dictionaries.git
+cd LinguaWiki-dictionaries
+python3 -m venv .venv && . .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 build_polish.py
+```
+
+The last line of the output says whether your file is identical to the published one. This
+starts from a frozen base pack. To start from the original Wiktionary files, see
+[REPRODUCE.md](docs/REPRODUCE.md).
+
+## Documentation
+
+| Document | Question it answers |
+|---|---|
+| [HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | What happens to the data, and why was it done this way? |
+| [REPRODUCE.md](docs/REPRODUCE.md) | How do I repeat each step? |
+| [SOURCES.md](docs/SOURCES.md) | Where does the data come from, and what may I do with it? |
+| [QUALITY.md](docs/QUALITY.md) | How good is it, and where does it fail? |
+| [INFLECTION.md](docs/INFLECTION.md) | How are missing forms found? How do I add a language? |
+| [CORRECTIONS.md](docs/CORRECTIONS.md) | Which source mistakes are corrected? |
+| [PACK-FORMAT.md](docs/PACK-FORMAT.md) | How do I read the file in my own program? See also [read_pack.py](read_pack.py). |
+
+## Licences
+
+- **Dictionaries, data files and documentation:** [CC BY-SA 4.0](LICENSE-DATA.md), because
+  they derive from Wiktionary. You may use and change them, also commercially, if you give
+  credit and keep the same licence.
+- **Program code:** [MIT](LICENSE).
+- **SGJP and PoliMorf data:** BSD-2-Clause. Keep the notices in [NOTICE.md](NOTICE.md).
+
+## Mistakes and contributions
+
+A wrong definition usually comes from Wiktionary, and the best place to fix it is there.
+For a wrong inflected form or a problem in the process, open an issue here with the word,
+the form and, if possible, a source.
+
+The code was written with the help of AI tools, under the direction of the author, who
+decided the rules and tested the results.

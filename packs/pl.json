@@ -1,0 +1,19 @@
+{
+  "base": {
+    "version": "pl-hybrid-ea0922d7b3205609",
+    "sha256": "ea0922d7b32056090d42b7b5fa8ec7e5a1ac67724c918338854bb0c73dbc7f5d",
+    "uncompressed_sha256": "170e23a22f461d346928b3a96fe1c22dc0ed3f8dfad59af11c8af849ce6bdf2c",
+    "url": "https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/download/pl-hybrid-ea0922d7b3205609/pl-hybrid-ea0922d7b3205609.sqlite.gz"
+  },
+  "published": {
+    "version": "pl-hybrid-3445b634be24efa9",
+    "sha256": "3445b634be24efa9c7012fabf5348789a7980f89413d9b1ba0503c1f00832c11",
+    "uncompressed_sha256": "a690208c5d562099afcc4ea311203e45d5a2f44314bf7df24f7a2ae2b678aa3c",
+    "url": "https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/download/pl-hybrid-3445b634be24efa9/pl-hybrid-3445b634be24efa9.sqlite.gz"
+  },
+  "word_list": {
+    "url": "https://registry.npmjs.org/dictionary-pl/-/dictionary-pl-2.0.0.tgz",
+    "sha256": "03a119f53a76960dce47a7b8c801cc33c62aa9de0d9c9137c5fa77cc4f18325d",
+    "member": "package/index.dic"
+  }
+}

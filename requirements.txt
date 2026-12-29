@@ -1,0 +1,2 @@
+# Morfeusz 2 with the SGJP dictionary of 2026-11-16. Another version gives other forms.
+morfeusz2==1.99.16
