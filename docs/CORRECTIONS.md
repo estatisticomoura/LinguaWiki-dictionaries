@@ -27,11 +27,16 @@ A rule names the edition, headword, part of speech, grammatical tags and the exa
   spelling is a good form of another word, search leads there.
 - `reported` is empty for rules not yet sent to Wiktionary.
 
-Every build writes `OUTPUT.corrections.csv`. To check a pack without building:
+Every build writes `OUTPUT.corrections.csv` beside the pack. To check a base pack without building,
+for example one made from newer dumps:
 
 ```bash
-python3 4-pack/corrections.py PACK.sqlite
+python3 4-pack/corrections.py BASE_PACK.sqlite --language pl
+python3 4-pack/corrections.py BASE_PACK.sqlite --language pl --report report.csv
 ```
+
+The first command only shows the counts. The second also writes the state of each rule, and the
+ones that need a look come first. The report can always be made again, so it is not kept here.
 
 If an editor explains that a form was right, delete its line. `--no-corrections` builds the
 pack as the source has it.

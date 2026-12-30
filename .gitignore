@@ -3,4 +3,3 @@ __pycache__/
 *.sqlite
 *.sqlite.gz
 dictionary-work/
-corrections-report.csv

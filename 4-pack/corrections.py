@@ -3,14 +3,17 @@
 A fix applies only while the source still has exactly the wrong form in that cell, so it
 stops acting once Wiktionary is corrected. See docs/CORRECTIONS.md.
 
-python3 4-pack/corrections.py PACK.sqlite      reports the rules without building
+    python3 4-pack/corrections.py BASE_PACK.sqlite --language pl
+
+shows how many rules still apply, without building anything. Add --report FILE.csv for the
+state of each rule. The ones that need attention come first.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sqlite3
-import sys
 import zlib
 from collections import Counter, defaultdict
 from contextlib import closing
@@ -111,22 +114,30 @@ class Corrections:
         with open(path, 'w', encoding='utf8', newline='') as stream:
             out = csv.writer(stream, lineterminator='\n')
             out.writerow(['status', 'edition', 'title', 'pos', 'tags', 'source_form', 'corrected_form', 'reported'])
-            out.writerows([status, *rule.values()] for rule, status in self.status.values())
+            rows = sorted(self.status.values(), key=lambda x: (CHANGED, MISSING, ADOPTED, FIXED).index(x[1]))
+            out.writerows([status, *rule.values()] for rule, status in rows)
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    corrections = Corrections()
-    with closing(sqlite3.connect(Path(sys.argv[1]).resolve().as_uri() + '?mode=ro', uri=True)) as db:
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('pack', type=Path, help='uncompressed base pack, before the corrections')
+    parser.add_argument('--language', default='pl', help='folder in languages/, by default pl')
+    parser.add_argument('--report', type=Path, help='also write the state of each rule in this CSV file')
+    options = parser.parse_args(arguments)
+    if not (LANGUAGES / options.language / 'fixes.csv').is_file():
+        parser.error(f'No corrections in languages/{options.language}')
+    corrections = Corrections(language=options.language)
+    with closing(sqlite3.connect(options.pack.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         for edition, title, pos in list(corrections.rules):
             for blob, start, length in db.execute(
                     '''SELECT b.payload,e.start,e.length FROM title t JOIN entry e ON e.title_id=t.id
                        JOIN block b ON b.id=e.block_id WHERE t.exact_key=? AND e.edition=? AND e.pos=? AND e.senses>0''',
                     (title, edition, pos)).fetchall():
                 corrections.apply(edition, title, pos, json.loads(zlib.decompress(blob)[start:start + length]))
-    corrections.write_report('corrections-report.csv')
     print(json.dumps(corrections.summary(), indent=2))
+    if options.report:
+        corrections.write_report(options.report)
+        print(options.report)
 
 
 if __name__ == '__main__':
