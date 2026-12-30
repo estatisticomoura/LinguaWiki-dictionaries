@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extracts one language from its own Wiktionary and from the English one.
+"""Extracts one language from its own Wiktionary and from the English one, or only from the English one.
 
     python3 1-extract/extract_pair.py --language cs
 
@@ -135,8 +135,13 @@ def keep_language(files, work, edition, language, workers):
         raise ValueError(f"No entry of {language} in the {edition} edition. Check languages/{language}/language.json")
     output.unlink(missing_ok=True)
     join_fragments(pieces, output)
+    with open(work / f"{edition}-forms.jsonl.gz", "wb") as target:
+        for fragment, _ in pieces:
+            if (forms := fragment.with_name(fragment.name + ".forms")).exists():
+                target.write(forms.read_bytes())
     base.write_json(manifest, {"edition": edition, "sample_only": False, "sample_sha256": base.digest(output),
-                               "anchors": titles, "strata": {}})
+                               "anchors": titles, "strata": {},
+                               "counts": dict(sum((Counter(info["counts"]) for _, info in pieces), Counter()))})
     shutil.rmtree(parts)
     return output, manifest
 
@@ -188,7 +193,7 @@ def watch(root, work, editions, date):
         with Bar(label, total, unit, scale=scale, measure=measure):
             while (now := situation(root, work, editions, date)) and now[0] == label:
                 time.sleep(2)
-    print("Both editions were read. The comparison takes a few minutes.")
+    print("Everything was read. The last step takes a few minutes.")
 
 
 def problems(folder):
@@ -243,9 +248,10 @@ def main():
         base.log("4/5 Reading. This is the long part. The time left is that of each edition.")
         for edition in editions:
             result = extract(work, edition, options.language, *kept[edition], workers)
-            report["editions"][edition] = {"files": [[path.name, sha1] for path, sha1 in files[edition]], "run": result,
+            report["editions"][edition] = {"files": [[path.name, sha1] for path, sha1 in files[edition]],
+                                           "pages": base.read_json(kept[edition][1]).get("counts"), "run": result,
                                            "problems": problems(work / f"{edition}-records")}
-        base.log("5/5 Comparison of the editions")
+        base.log("5/5 Comparison of the editions" if len(editions) == 2 else "5/5 Result")
         records = [work / f"{edition}-records" / "direct.jsonl.gz" for edition in editions]
         lists = work / "lists"
         failure = subprocess.run([sys.executable, FOLDER / "compare_editions.py", *records, "--language", options.language,
@@ -257,6 +263,8 @@ def main():
             archive.write(work / "report.json", "report.json", zipfile.ZIP_DEFLATED)
             for edition, path in zip(editions, records):
                 archive.write(path, f"{edition}.jsonl.gz")
+                if (forms := work / f"{edition}-forms.jsonl.gz").exists() and forms.stat().st_size:
+                    archive.write(forms, forms.name)
             for path in sorted(lists.glob("*")) if lists.is_dir() else []:
                 archive.write(path, f"lists/{path.name}", zipfile.ZIP_DEFLATED)
         partial.replace(target)

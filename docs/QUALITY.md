@@ -56,3 +56,12 @@ Czech has no reference dictionary here, so its forms were only compared between 
   **No Czech speaker has checked them.** One conclusion, about the vocative of *Hus*, was wrong when compared with
   the handbook, so others may be too.
 - 6,442 nouns, adjectives and verbs still have no table.
+
+## Latin
+
+- The tables of 23,786 words were compared with the forms that LEMLAT gives for them, without long vowels. 23,598 agree, or 99.2%.
+- The gender agrees in 12,224 nouns and differs in 132.
+- English Wiktionary also has a page for most forms. 850,141 cells agree with these pages and 709 differ.
+- The differences are not corrected yet. Some are mistakes of Wiktionary, some of LEMLAT, and some are only variants.
+- **Nobody has checked the long vowels**, which LEMLAT does not record.
+- Lewis and Short is a book of 1879, read by a machine. Its text keeps the mistakes of that reading.

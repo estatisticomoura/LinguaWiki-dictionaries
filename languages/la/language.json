@@ -1,0 +1,16 @@
+{
+ "code": "la",
+ "name": "Latin",
+ "sections": {
+  "en": "^==[ \\t]*Latin[ \\t]*==[ \\t]*$"
+ },
+ "form_pages": {
+  "en": {
+   "definition": "^#+[ \\t]*(?:\\{\\{(?:lb|lbl|label|q|qualifier)\\|[^{}]*\\}\\}[ \\t]*)?\\{\\{(?:inflection of|infl of|inflected form of)\\|la\\|[^{}]*\\}\\}[ \\t.;]*$",
+   "entry": "\\{\\{la-(?!IPA\\b)"
+  }
+ },
+ "dumps": "20261201",
+ "letters": "jvëïöüÿ",
+ "simple": "iueiouy"
+}

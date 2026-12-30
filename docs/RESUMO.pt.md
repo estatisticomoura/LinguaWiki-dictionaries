@@ -40,6 +40,13 @@ Não há aqui um dicionário de referência como o SGJP, então as formas foram 
 edições. Os erros claros, 475 formas, foram corrigidos depois de uma segunda conferência; 22 casos duvidosos ficaram como estão nas fontes. O processo, mais curto, está em
 [languages/cs/README.md](../languages/cs/README.md).
 
+## O dicionário de latim
+
+Ele traz a parte latina do Wikcionário em inglês e o dicionário de Lewis e Short, de 1879, lado a lado e sem misturar os textos.
+O LEMLAT, com autorização do autor, serviu só para conferir as formas: nada dele está no dicionário.
+As vogais longas não foram conferidas com outra fonte. O processo está em
+[languages/la/README.md](../languages/la/README.md).
+
 ## Outros idiomas
 
 As quatro etapas foram organizadas para servir de modelo. Os programas têm nomes que dizem o

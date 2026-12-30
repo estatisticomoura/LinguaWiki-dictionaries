@@ -111,7 +111,8 @@ def main():
         print(json.dumps(entries, ensure_ascii=False, indent=2))
         return
     for entry in entries:
-        print(f"\n{options.word}  [{entry['pos']}, {entry['edition']}.wiktionary.org]")
+        source = "Lewis and Short" if "text" in entry["record"] else entry["edition"] + ".wiktionary.org"
+        print(f"\n{options.word}  [{entry['pos']}, {source}]")
         for n, sense in enumerate(entry["record"].get("senses", []), 1):
             print(f"  {n}. {sense.get('definition', '')}")
         for form in entry["added_forms"]:

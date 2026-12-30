@@ -1,8 +1,8 @@
 # Pack format
 
 The dictionary is a SQLite database, compressed with gzip for download. Its schema is
-`linguawiki.compact.v1`, written by `4-pack/build_pack.py` for Polish and by `4-pack/build_pair.py` for the
-other languages.
+`linguawiki.compact.v1`, written by `4-pack/build_pack.py` for Polish, by `4-pack/build_latin.py` for
+Latin and by `4-pack/build_pair.py` for the other languages.
 
 ## Layout
 
@@ -25,6 +25,11 @@ JSON compressed with zlib. An article may have `senses`, `forms`, `pronunciation
 `translations`, `features` and `etymology`. `expressions` lists phrases that contain the word, `targets` and `analyses` say of which
 word this is a form, and `forms_from` names the other edition when its table was used. Absent fields are empty. Each item of `senses`
 has a `definition`, and usually examples and labels.
+
+Latin has more fields. `head` is the word with its long vowels, `principal` the forms that give all the others and
+`class` the declension or conjugation. In `pronunciations`, the second item says Classical or Ecclesiastical. The edition `la`
+is Lewis and Short: `text` has its paragraphs, each with a level, a number and a text where `<b>` marks the meanings and `<i>`
+the quotations, and the only item of `senses` is a summary for lists. In `surface`, forms have no long vowels, and u and i also stand for v and j.
 
 [`read_pack.py`](../read_pack.py) reads the format in about a hundred lines, with the standard
 library only:

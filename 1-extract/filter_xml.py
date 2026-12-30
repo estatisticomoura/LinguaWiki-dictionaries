@@ -7,12 +7,13 @@ No network access, no Kaikki. An optional explicit title set is for sample runs.
 import argparse
 import bz2
 from collections import Counter
+import gzip
 import hashlib
 import json
 from pathlib import Path
 import re
 
-from language import has_section
+from language import form_page, has_section
 from sample_xml_pl import polish_section, digest
 
 EN_POLISH = re.compile(r"(?m)^==[ \t]*Polish[ \t]*==[ \t]*\r?$")
@@ -45,9 +46,11 @@ def filter_part(source, destination, edition, titles=None, expected_sha1=None, l
     counts = Counter()
     matched = []
     tmp = destination.with_name(destination.name + ".partial")
+    forms = destination.with_name(destination.name + ".forms")          # pages of inflected forms, as text
     position = destination.with_name(destination.name + ".position")    # bytes read so far, for the progress bar
     try:
-        with source.open("rb") as raw, bz2.open(raw, "rb") as stream, bz2.open(tmp, "wb", compresslevel=3) as out:
+        with source.open("rb") as raw, bz2.open(raw, "rb") as stream, bz2.open(tmp, "wb", compresslevel=3) as out, \
+                gzip.open(forms, "wt", encoding="utf-8") as form_pages:
             for _, page in etree.iterparse(stream, events=("end",), tag="{*}page",
                                            resolve_entities=False, no_network=True):
                 title = page.findtext("{*}title")
@@ -61,7 +64,11 @@ def filter_part(source, destination, edition, titles=None, expected_sha1=None, l
                 elif ns == "0":
                     counts["main"] += 1
                     if titles is None or title in titles:
-                        if has_entry(page.findtext("{*}revision/{*}text") or "", edition, language):
+                        text = page.findtext("{*}revision/{*}text") or ""
+                        if language != "pl" and (section := form_page(language, edition, text)) is not None:
+                            counts["form pages"] += 1
+                            form_pages.write(json.dumps([title, section], ensure_ascii=False) + "\n")
+                        elif has_entry(text, edition, language):
                             counts[counter] += 1
                             matched.append(title)
                             keep = True
@@ -71,6 +78,8 @@ def filter_part(source, destination, edition, titles=None, expected_sha1=None, l
                 while page.getprevious() is not None:
                     del page.getparent()[0]
         tmp.rename(destination)
+        if not counts["form pages"]:
+            forms.unlink()
     finally:
         tmp.unlink(missing_ok=True)
         position.unlink(missing_ok=True)

@@ -82,6 +82,7 @@ this folder and are not the four stages of the process.
 |---|---|
 | **`build_pack.py`** | Writes the final dictionary |
 | `build_pair.py` | Writes the dictionary of a language from the extraction of its two editions, in one step |
+| `build_latin.py` | Writes the Latin dictionary from English Wiktionary and Lewis and Short |
 | **`corrections.py`** | Applies `fixes.csv` and `second-forms.csv` |
 
 ## Speed

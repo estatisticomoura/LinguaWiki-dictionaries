@@ -32,7 +32,13 @@ documentation says where to get them, and each person must follow their terms.
 
 ## Permissions received
 
-None so far. Every source in the current dictionary is used under its public licence.
+**LEMLAT 3.0**, for the Latin dictionary. On 30 December 2026 Professor Marco Passarotti, of the CIRCSE
+Research Centre, allowed its use by e-mail to analyse the Latin forms of Wiktionary, publish a list of probable mistakes, and check and
+complete the tables, distributed under CC BY-SA 4.0. So far it was only used
+to check the forms: nothing from LEMLAT is in the dictionary. To cite:
+[Passarotti et al. (2017)](https://aclanthology.org/W17-0506.pdf).
+
+Every source in the published dictionaries is used under its public licence.
 
 When an author gives permission, this section will record who gave it, the date, what it
 covers and the credit requested. Private messages are published only if the author agrees.

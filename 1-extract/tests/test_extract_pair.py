@@ -1,12 +1,16 @@
+import bz2
+import contextlib
 import gzip
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import compare_editions as C  # noqa: E402
+import extract_pair  # noqa: E402
 import language  # noqa: E402
 import tables_cs  # noqa: E402
 
@@ -28,6 +32,36 @@ class LanguageTest(unittest.TestCase):
         self.assertFalse(language.has_section("cs", "cs", "== slovenština ==\n"))
         with self.assertRaises(ValueError):
             language.load("xx")
+
+
+LATIN = {
+    "amabam": "==Latin==\n\n===Verb===\n{{head|la|verb form|head=amābam}}\n\n# {{inflection of|la|amō||1|s|impf|actv|indc}}",
+    "amantis": "==Latin==\n===Pronunciation===\n* {{la-IPA|amantīs}}\n\n===Noun===\n{{head|la|noun form}}\n\n# {{infl of|la|amāns||gen|s}}\n#* A quotation\n\n==Spanish==\n# x",
+    "amatus": "==Latin==\n\n===Participle===\n{{la-part|amātus}}\n\n# [[loved]]\n\n====Declension====\n{{la-adecl|amātus}}",
+    "bona": "==English==\n# good\n\n==Latin==\n{{head|la|adjective form}}\n\n# {{inflection of|la|bonus||nom|f|s}}\n\n===Noun===\n{{la-noun|bona<1>}}\n\n# A good [[woman]].",
+    "ad": "==Latin==\n===Preposition===\n{{head|la|preposition}}\n\n# [[toward]]",
+    "casa": "==Spanish==\n# {{inflection of|la|x}}",
+}
+
+
+class LatinPagesTest(unittest.TestCase):
+    def test_pages_of_forms_are_kept_as_text(self):
+        pages = "".join(f"<page><title>{title}</title><ns>0</ns><revision><text>{escape(text)}</text></revision></page>" for title, text in LATIN.items())
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            dump = work / "dump.xml.bz2"
+            dump.write_bytes(bz2.compress(f"<mediawiki>{pages}</mediawiki>".encode()))
+            sha1 = extract_pair.base.digest(dump, "sha1")
+            with open(work / "screen", "w") as screen:
+                with contextlib.redirect_stdout(screen), contextlib.redirect_stderr(screen):
+                    _, manifest = extract_pair.keep_language([(dump, sha1)], work, "en", "la", 1)
+            manifest = json.loads(manifest.read_text())
+            self.assertEqual(["ad", "amatus", "bona"], manifest["anchors"])
+            self.assertEqual(2, manifest["counts"]["form pages"])
+            with gzip.open(work / "en-forms.jsonl.gz", "rt", encoding="utf-8") as source:
+                forms = dict(json.loads(line) for line in source)
+            self.assertEqual({"amabam", "amantis"}, set(forms))
+            self.assertNotIn("Spanish", forms["amantis"])
 
 
 class CzechTablesTest(unittest.TestCase):
