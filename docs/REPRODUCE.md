@@ -50,9 +50,14 @@ and refuses other data. Its ZIP contains `fontes.csv`, which is the file stored 
   and the constants with the expected hashes in `2-supplement` must be updated.
 - Many messages of these programs are in Portuguese.
 
-## English and Portuguese
+## English and Portuguese (old method)
 
-The first packs were converted from the ready-made files of [Kaikki](https://kaikki.org/):
+**Do not use this for a new language.** These two packs came before the process described here, and
+they will be made again with it. This section remains while they are still offered, so that their
+origin is known. For a new language, see [ADD-A-LANGUAGE.md](ADD-A-LANGUAGE.md).
+
+They were converted from the ready-made files of [Kaikki](https://kaikki.org/), and not from the
+original files of Wiktionary:
 
 ```bash
 python3 1-extract/build_from_kaikki.py build pt --version 2026-09-26

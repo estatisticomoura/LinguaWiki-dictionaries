@@ -39,7 +39,7 @@ Shared parts:
 | `read_entry_pl.py`, `run_top100.py`, `query_samples.py`, `quality_gate.py` | Checks |
 | `verbs_pl.py`, `declension_pl.py`, `normalize_forms_pl.py`, `confirm_forms_pl.py`, `evaluate_forms_pl.py`, `check_forms_pl.py`, `sample_xml_pl.py` | Grammar labels, tests and shared functions. Their full enrichment of a single edition was an earlier method; the current process uses only parts of it |
 | `progress_display.py` | The progress shown on the screen |
-| **`build_from_kaikki.py`**, `build_single_pack.py` | The simpler conversion of one edition, used for English and Portuguese |
+| **`build_from_kaikki.py`**, `build_single_pack.py` | Old method, only for the current English and Portuguese packs. Not for new languages |
 
 Some messages and checkpoints mention other stage numbers. They come from the development of
 this folder and are not the four stages of the process.
