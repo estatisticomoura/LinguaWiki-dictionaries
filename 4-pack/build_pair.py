@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "1-extract"), str(ROOT / "3-inflect"), str(ROOT / "4-pack")]
 from build_pack import CASES, NUMBERS, SCHEMA, shorten, varint, write_chunks  # noqa: E402
 import compare_editions as compare  # noqa: E402
+from corrections import Corrections  # noqa: E402
 from core import SuffixModel  # noqa: E402
 from language import load  # noqa: E402
 
@@ -148,6 +149,10 @@ class Article:
         self.word = clean(record["word"])
         self.edition, self.pos = edition, record.get("pos", "unknown")
         self.forms = forms_of(record, settings["usage"])
+        if corrections := settings.get("corrections"):
+            corrected = {"forms": self.forms}
+            corrections.apply(edition, self.word, self.pos, corrected)
+            self.forms = corrected["forms"]
         self.table = any(in_table(x) for x in self.forms)
         self.gender = compare.gender(record) if self.pos in ("noun", "name") else None
         self.senses, self.analyses, self.expressions = [], [], []
@@ -276,6 +281,8 @@ def complete(articles, model, stats):
 
 def build(archive, settings, target, folder):
     language, letters, simple = settings["code"], settings["letters"], settings["simple"]
+    if (ROOT / "languages" / language / "fixes.csv").is_file():
+        settings["corrections"] = Corrections(language=language, fill=True)
     settings["patterns"] = {edition: re.compile(text) for edition, text in settings["forms"].items()}
     stats = Counter()
     articles = [x for edition in (language, "en") for x in read(archive, edition, settings)]
@@ -360,6 +367,8 @@ def build(archive, settings, target, folder):
               "translations": sum(len(x.rest.get("translations", ())) for x in kept),
               "nouns, adjectives and verbs without a table": sum(x.pos in ("noun", "name", "adj", "verb") and bool(x.senses)
                                                                 and not x.table and not x.borrowed and x not in made for x in kept)}
+    if corrections := settings.get("corrections"):
+        stats |= {f"corrections: {name}": n for name, n in corrections.summary().items()}
     return dict(stats)
 
 

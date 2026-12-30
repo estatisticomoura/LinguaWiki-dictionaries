@@ -1,7 +1,7 @@
 # Czech
 
 The first pack was made on 30 December 2026: 75,145 titles with a definition, 129,994 definitions, 243,546
-translations and 563,859 inflected forms, in 25 MB.
+translations and 563,702 inflected forms, in 25 MB.
 
 ## Sources
 
@@ -17,6 +17,11 @@ Only 21,500 are in both, so joining them more than doubles the dictionary.
 - About 13,500 nouns have a table in both. The two kinds of table make different mistakes, so each
   edition checks the other.
 - No reference dictionary is used. MorfFlex has a non-commercial licence.
+
+## Corrections
+
+`fixes.csv` has 475 forms, in the format described in [CORRECTIONS.md](../../docs/CORRECTIONS.md). A rule stops acting when
+Wiktionary no longer has the wrong form. See [QUALITY.md](../../docs/QUALITY.md) for how they were chosen.
 
 ## Repeat the pack
 

@@ -104,6 +104,15 @@ class PairTest(unittest.TestCase):
             {"form": "mladé", "tags": ["accusative", "feminine", "plural"]}, {"form": "mladá", "tags": ["accusative", "neuter", "plural"]}]})
         self.assertEqual([True, True, False], ["masculine" in x["tags"] for x in rows])
 
+    def test_corrections_change_the_exact_form_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "fixes.csv").write_text("edition,title,pos,tags,source_form,corrected_form,reported\n"
+                                                    "cs,Hus,noun,singular vocative,Husu,Huse,\ncs,Hus,noun,singular dative,,Husovi,\n")
+            fixes = P.Corrections(folder, fill=True)
+        record = {"forms": [{"form": "Husu", "tags": ["vocative", "singular"]}, {"form": "Husu", "tags": ["locative", "singular"]}]}
+        fixes.apply("cs", "Hus", "noun", record)
+        self.assertEqual(["Huse", "Husu", "Husovi"], [x["form"] for x in record["forms"]])
+
 
 if __name__ == "__main__":
     unittest.main()

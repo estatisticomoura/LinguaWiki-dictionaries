@@ -37,7 +37,7 @@ Wikcionário, leva horas e está em [REPRODUCE.md](REPRODUCE.md), em inglês.
 
 Ele reúne o Wikcionário tcheco e a parte tcheca do Wikcionário em inglês, sem misturar as definições.
 Não há aqui um dicionário de referência como o SGJP, então as formas foram só comparadas entre as duas
-edições. Os prováveis erros encontrados ainda não foram corrigidos. O processo, mais curto, está em
+edições. Os erros claros, 475 formas, foram corrigidos depois de uma segunda conferência; 22 casos duvidosos ficaram como estão nas fontes. O processo, mais curto, está em
 [languages/cs/README.md](../languages/cs/README.md).
 
 ## Outros idiomas

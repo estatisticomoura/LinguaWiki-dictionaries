@@ -28,7 +28,9 @@ def plain(form):
 
 
 class Corrections:
-    def __init__(self, folder=None, language='pl'):
+    def __init__(self, folder=None, language='pl', fill=False):
+        """With `fill`, a rule without a wrong form also fills a cell that the table does not have."""
+        self.fill = fill
         folder = Path(folder) if folder else LANGUAGES / language
         self.rules = defaultdict(lambda: defaultdict(list))
         self.forms = defaultdict(list)
@@ -38,9 +40,10 @@ class Corrections:
                 rule = (n, r['source_form'], r['corrected_form'])
                 self.rules[r['edition'], r['title'], r['pos']][frozenset(r['tags'].split())].append(rule)
                 self.status[n] = [r, MISSING]
-        with open(folder / 'second-forms.csv', encoding='utf8', newline='') as stream:
-            for r in csv.DictReader(stream):
-                self.forms[r['edition'], r['title'], r['pos']].append((r['number'], r['case'], r['form']))
+        if (folder / 'second-forms.csv').is_file():
+            with open(folder / 'second-forms.csv', encoding='utf8', newline='') as stream:
+                for r in csv.DictReader(stream):
+                    self.forms[r['edition'], r['title'], r['pos']].append((r['number'], r['case'], r['form']))
 
     def _note(self, n, status):
         order = (MISSING, CHANGED, ADOPTED, FIXED)
@@ -64,7 +67,7 @@ class Corrections:
                 # that other mistake is gone, "x" is no longer a mistake either.
                 before = [w for _, w, r in rules if w and plain(r) == plain(wrong) and w != wrong]
                 if not wrong:
-                    if here and plain(right) not in here:
+                    if (here or self.fill) and plain(right) not in here:
                         extra.append((tags, right))
                         self._note(n, FIXED)
                     elif here:

@@ -50,6 +50,9 @@ Czech has no reference dictionary here, so its forms were only compared between 
 - 1,129 tables come from the other edition, because the one being read has none. The record says so.
 - 149 noun tables were made by analogy. Hiding the tables of half of the nouns and making them from the other half
   gave 2,993 tables, of which 3 were wrong. Words without a table are less regular, so more mistakes are possible.
-- The comparison listed 271 probable mistakes in the Czech edition and 34 in the English one. **They are not
-  corrected in the dictionary**, because nobody has checked them yet.
+- Comparing the two editions gave 305 probable mistakes, 177 differences that the comparison could not decide and 44
+  mistyped fields. A second AI, Gemini, judged them against the Czech Academy's online handbook. The clear cases
+  became 475 corrections in `languages/cs/fixes.csv`. The 22 doubtful ones were left as the sources have them.
+  **No Czech speaker has checked them.** One conclusion, about the vocative of *Hus*, was wrong when compared with
+  the handbook, so others may be too.
 - 6,442 nouns, adjectives and verbs still have no table.
