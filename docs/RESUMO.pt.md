@@ -33,6 +33,13 @@ Leva alguns minutos. No final, o programa informa se o resultado é idêntico ao
 caminho parte de um pacote-base já extraído. O caminho completo, desde os arquivos do
 Wikcionário, leva horas e está em [REPRODUCE.md](REPRODUCE.md), em inglês.
 
+## Outros idiomas
+
+As quatro etapas foram organizadas para servir de modelo. Os programas têm nomes que dizem o
+que fazem, e os que terminam em `_pl` contêm regras do polonês. O guia
+[ADD-A-LANGUAGE.md](ADD-A-LANGUAGE.md), em inglês, explica o que se reaproveita, o que precisa
+ser reescrito e o que aprendemos com o polonês.
+
 ## Qualidade
 
 Escondendo tabelas completas e pedindo ao programa que as refizesse, 99,87% das formas
