@@ -7,6 +7,7 @@ title ranges. Completed shards are verified on resume. No Kaikki inputs.
 import argparse
 from collections import Counter
 import gzip
+from importlib import import_module
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 
+from language import load
 from sample_xml_pl import digest
 from run_wiktextract import WX_REV, WTP_REV, SCRIBUNTO_REV, enable_pronoun_template
 
@@ -33,12 +35,12 @@ def write_json(path, value):
     tmp.replace(path)
 
 
-def config_for(edition, db):
+def config_for(edition, db, language="pl"):
     from wikitextprocessor import Wtp
     from wiktextract.config import WiktionaryConfig
     from wiktextract.template_override import template_override_fns
     from wiktextract.wxr_context import WiktextractContext
-    config = WiktionaryConfig(dump_file_lang_code=edition, capture_language_codes={"pl"})
+    config = WiktionaryConfig(dump_file_lang_code=edition, capture_language_codes={language})
     wtp = Wtp(db_path=db, lang_code=edition, extension_tags=config.allowed_html_tags,
               parser_function_aliases=config.parser_function_aliases,
               template_override_funcs=template_override_fns if edition == "en" else {},
@@ -82,7 +84,7 @@ def read_manifest(xml, manifest, edition):
     return m, sorted(titles)
 
 
-def prepare(xml, manifest, work, edition, interwiki=None):
+def prepare(xml, manifest, work, edition, interwiki=None, language="pl"):
     from importlib.resources import files
     from wiktextract.wiktionary import parse_wiktionary
     m, titles = read_manifest(xml, manifest, edition)
@@ -90,7 +92,7 @@ def prepare(xml, manifest, work, edition, interwiki=None):
         raise FileExistsError(work)
     work.mkdir(parents=True)
     offline(interwiki)
-    wxr = config_for(edition, work/"wtp.sqlite")
+    wxr = config_for(edition, work/"wtp.sqlite", language)
     started = time.monotonic()
     try:
         # Import namespace 100 even in an edition whose default config omits it.
@@ -130,6 +132,8 @@ def prepare(xml, manifest, work, edition, interwiki=None):
             "interwiki_sha256":digest(work/"interwiki.json") if interwiki else None,
             "namespace_counts":counts, "expected_source_revisions":REVISIONS,
             "elapsed_seconds":round(time.monotonic()-started,3)}
+    if language != "pl":
+        data["language"] = language
     write_json(work/"prepare.json", data)
     return data
 
@@ -143,8 +147,8 @@ def page_result(wxr, title):
         return [], {"title":title,"status":"missing_source_page","records":0,"diagnostics":{}}
     try:
         rows = parse_page(wxr, title, page.body)
-        if any(row.get("lang_code") != "pl" for row in rows):
-            raise ValueError("Non-Polish lexical record")
+        if any(row.get("lang_code") not in wxr.config.capture_language_codes for row in rows):
+            raise ValueError("Record of another language")
         for row in rows:
             check_json_data(wxr, row)
         status = "ok" if rows else "no_polish_records"
@@ -182,9 +186,12 @@ def worker(work, ids, size, signature):
     setup = json.loads((work/"prepare.json").read_text())
     titles = json.loads((work/"titles.json").read_text())
     offline(work/"interwiki.json" if setup["interwiki_sha256"] else None)
+    language = setup.get("language", "pl")
     if setup["edition"] == "pl":
         enable_pronoun_template()
-    wxr = config_for(setup["edition"], work/"wtp.sqlite")
+    elif setup["edition"] == language and load(language).get("tables"):
+        import_module(load(language)["tables"]).install()
+    wxr = config_for(setup["edition"], work/"wtp.sqlite", language)
     # The database is a shared, immutable source during workers. Disable write
     # operations after construction to avoid concurrent cache modifications.
     wxr.wtp.db_conn.execute("PRAGMA query_only=ON")
@@ -231,6 +238,8 @@ def run(work, workers=1, chunk_size=500, max_shards=None):
     signature = hashlib.sha256(canonical({"prepare":setup,"shard_size":chunk_size,
         "runner":digest(Path(__file__)), "adapter":digest(Path(__file__).with_name("demonstratives_pl.py")),
         "adapter_entry":digest(Path(__file__).with_name("run_wiktextract.py"))}).encode()).hexdigest()
+    if tables := setup.get("language") and load(setup["language"]).get("tables"):
+        signature = hashlib.sha256((signature + digest(Path(__file__).with_name(tables + ".py"))).encode()).hexdigest()
     (work/"shards").mkdir(exist_ok=True)
     n = (len(titles)+chunk_size-1)//chunk_size
     todo = [i for i in range(n) if verify_shard(work,i,titles[i*chunk_size:(i+1)*chunk_size],signature) is None]
@@ -258,7 +267,9 @@ def run(work, workers=1, chunk_size=500, max_shards=None):
               "prepare_sha256":digest(work/"prepare.json")}
     write_json(work/"progress.json",report)
     if report["complete"]:
-        if counts["exception"] or counts["missing_source_page"]:
+        # In a new language a few odd pages must not throw away hours of work. The report counts them.
+        failed = counts["exception"] + counts["missing_source_page"]
+        if failed > (len(titles) // 200 if setup.get("language") else 0):
             raise ValueError("Unresolved page failures; inspect shard diagnostics. No finalized output.")
         tmp=work/"direct.jsonl.gz.partial"
         # Concatenated gzip members, deterministic shard order. No uncompressed temp file.

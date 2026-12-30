@@ -13,6 +13,7 @@ import sys
 import unicodedata
 import zlib
 
+# Packs of other languages say theirs in the table meta.
 LETTERS, SIMPLE = "ąćęłńóśźż", "acelnoszz"
 CASES = ("nominative", "genitive", "dative", "accusative", "instrumental", "locative", "vocative")
 
@@ -55,6 +56,9 @@ class Pack:
         if self.meta.get("schema") != "linguawiki.compact.v1":
             raise ValueError("Not a linguawiki.compact.v1 pack")
         self.kinds = json.loads(self.meta["kinds"])
+        self.letters, self.simple = self.meta.get("letters", LETTERS), self.meta.get("simple", SIMPLE)
+        # How many letters may share one plain letter: é and ě are both an e.
+        self.step = max(2, *map(self.simple.count, self.simple))
 
     def item(self, table, number):
         """One record of article, paradigm or extra, and its links."""
@@ -68,10 +72,11 @@ class Pack:
 
     def lookup(self, word):
         key = " ".join(unicodedata.normalize("NFC", word).lower().split())
-        plain = key.translate(str.maketrans(LETTERS, SIMPLE))
-        # Position of each Polish letter in UTF-16, times two, plus one for ż.
-        marks = "".join(chr(0x30 + 2 * (len(key[:i].encode("utf-16-le")) // 2) + (c == "ż"))
-                        for i, c in enumerate(key) if c in LETTERS)
+        plain = key.translate(str.maketrans(self.letters, self.simple))
+        # Where each special letter is, in UTF-16, and which one it is of those with the same plain letter.
+        marks = "".join(chr(0x30 + self.step * (len(key[:i].encode("utf-16-le")) // 2)
+                            + self.simple[:self.letters.index(c)].count(self.simple[self.letters.index(c)]))
+                        for i, c in enumerate(key) if c in self.letters)
         row = self.db.execute("SELECT entries FROM word WHERE plain=? AND marks=? AND exact=?",
                               (plain, marks, "" if key == word else word)).fetchone()
         values = list(numbers(row[0])) if row else []
@@ -79,7 +84,7 @@ class Pack:
             record, link = self.item("article", number)
             paradigm, extra, flags, _ = link or (0, 0, 0, [])
             yield {
-                "edition": "pl" if code & 1 else "en",
+                "edition": self.meta["headword_language"] if code & 1 else "en",
                 "pos": self.kinds[code >> 1],
                 "record": record,
                 "no_plural_in_source": bool(flags & 1),

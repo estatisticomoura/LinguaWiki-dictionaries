@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stream a Wikimedia content-dump part, retaining Polish entries and dependencies.
+"""Stream a Wikimedia content-dump part, retaining the entries of one language and dependencies.
 A fragment is a bzip2 stream of complete <page> elements, not a standalone XML
 document. Join verified fragments with one compressed XML root before extraction.
 No network access, no Kaikki. An optional explicit title set is for sample runs.
@@ -12,12 +12,13 @@ import json
 from pathlib import Path
 import re
 
+from language import has_section
 from sample_xml_pl import polish_section, digest
 
 EN_POLISH = re.compile(r"(?m)^==[ \t]*Polish[ \t]*==[ \t]*\r?$")
 DEPS = {"10", "828", "100"}  # Template, Module, Appendix/Aneks
 # Thesaurus pages are dependencies only, never Polish lexical headwords.
-EDITION_DEPS = {"en": {"110"}, "pl": set()}
+EDITION_DEPS = {"en": {"110"}}
 
 
 def has_polish(text, edition):
@@ -28,8 +29,13 @@ def has_polish(text, edition):
     raise ValueError("Unsupported edition")
 
 
-def filter_part(source, destination, edition, titles=None, expected_sha1=None):
+def has_entry(text, edition, language):
+    return has_polish(text, edition) if language == "pl" else has_section(language, edition, text)
+
+
+def filter_part(source, destination, edition, titles=None, expected_sha1=None, language="pl"):
     from lxml import etree
+    counter = "polish" if language == "pl" else "entries"
     if source.resolve() == destination.resolve() or destination.exists():
         raise FileExistsError("Require a fresh destination")
     with source.open("rb") as f:
@@ -39,21 +45,24 @@ def filter_part(source, destination, edition, titles=None, expected_sha1=None):
     counts = Counter()
     matched = []
     tmp = destination.with_name(destination.name + ".partial")
+    position = destination.with_name(destination.name + ".position")    # bytes read so far, for the progress bar
     try:
-        with bz2.open(source, "rb") as stream, bz2.open(tmp, "wb", compresslevel=3) as out:
+        with source.open("rb") as raw, bz2.open(raw, "rb") as stream, bz2.open(tmp, "wb", compresslevel=3) as out:
             for _, page in etree.iterparse(stream, events=("end",), tag="{*}page",
                                            resolve_entities=False, no_network=True):
                 title = page.findtext("{*}title")
                 ns = page.findtext("{*}ns")
                 counts["pages"] += 1
-                keep = ns in (DEPS | EDITION_DEPS[edition])
+                if counts["pages"] % 5000 == 0:
+                    position.write_text(str(raw.tell()))
+                keep = ns in (DEPS | EDITION_DEPS.get(edition, set()))
                 if keep:
                     counts["dependency:" + ns] += 1
                 elif ns == "0":
                     counts["main"] += 1
                     if titles is None or title in titles:
-                        if has_polish(page.findtext("{*}revision/{*}text") or "", edition):
-                            counts["polish"] += 1
+                        if has_entry(page.findtext("{*}revision/{*}text") or "", edition, language):
+                            counts[counter] += 1
                             matched.append(title)
                             keep = True
                 if keep:
@@ -64,6 +73,7 @@ def filter_part(source, destination, edition, titles=None, expected_sha1=None):
         tmp.rename(destination)
     finally:
         tmp.unlink(missing_ok=True)
+        position.unlink(missing_ok=True)
     return {"edition": edition, "source_file": source.name, "source_sha1": sha1,
             "source_sha256": digest(source), "source_bytes": source.stat().st_size,
             "fragment_sha256": digest(destination), "counts": dict(counts),

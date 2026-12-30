@@ -18,8 +18,13 @@ Suggested credit:
 > Adapted from LinguaWiki dictionaries (Caio Moura Quina), based on Polish and English
 > Wiktionary contributors, CC BY-SA 4.0. Inflectional data: SGJP and PoliMorf, BSD-2-Clause.
 
+For the Czech dictionary:
+
+> Adapted from LinguaWiki dictionaries (Caio Moura Quina), based on Czech and English
+> Wiktionary contributors, CC BY-SA 4.0.
+
 The authors and history of an entry are on its Wiktionary page, under *History*. The page
-address is `https://pl.wiktionary.org/wiki/` or `https://en.wiktionary.org/wiki/` followed by
+address is `https://pl.wiktionary.org/wiki/`, `https://cs.wiktionary.org/wiki/` or `https://en.wiktionary.org/wiki/` followed by
 the word.
 
 The MIT licence in [LICENSE](LICENSE) covers the program code only.

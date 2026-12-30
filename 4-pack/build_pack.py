@@ -184,14 +184,18 @@ def correct(src, corrections, forms, reverse):
     return changed, gone, gaps
 
 
-def write_chunks(out, table, items):
-    """Consecutive records, 64 KiB of text at a time. Record n is the nth item, from 1."""
+def write_chunks(out, table, items, links=None):
+    """Consecutive records, 64 KiB of text at a time. Record n is the nth item, from 1.
+
+    `links` maps the numbers of some articles to paradigm, extra, flags and gaps."""
     group, size, first = [], 0, 1
 
     def flush():
-        out.execute(f'INSERT INTO {table} VALUES(?,?,?)',
-                    (first, zlib.compress(b''.join(varint(len(x)) for x in group), 9),
-                     zlib.compress(b''.join(group), 9)))
+        row = [first, zlib.compress(b''.join(varint(len(x)) for x in group), 9), zlib.compress(b''.join(group), 9)]
+        if links is not None:
+            link = b''.join(varint(i) + links[first + i] for i in range(len(group)) if first + i in links)
+            row.insert(2, zlib.compress(link, 9) if link else None)
+        out.execute(f"INSERT INTO {table} VALUES({','.join('?' * len(row))})", row)
     n = 0
     for n, item in enumerate(items, 1):
         if group and size + len(item) > CHUNK:

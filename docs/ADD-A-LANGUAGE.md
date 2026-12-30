@@ -2,7 +2,18 @@
 
 Polish was the first language made this way. This guide records what can be reused, what
 must be written again and the method that worked, so that the next language does not start
-from zero. It will be revised after the second one.
+from zero. Czech was the second one, and it needed much less: see the short way below.
+
+## The short way
+
+With two editions and no reference dictionary, three commands make a pack:
+
+1. `1-extract/extract_pair.py --language CODE` downloads and reads both editions.
+2. `1-extract/compare_editions.py` lists the probable mistakes. The first command already runs it.
+3. `4-pack/build_pair.py EXTRACTION.zip --language CODE --out FILE` writes the pack.
+
+`languages/CODE/language.json` describes the language for all of them. `languages/cs` is the model. The steps
+below explain the decisions behind it and the longer way of Polish, which has a reference dictionary.
 
 ## What can be reused
 
@@ -22,11 +33,9 @@ gives an identical file.
 
 | Where | What |
 |---|---|
-| `filter_xml.py`, `find_missing_pages.py` | Name of the language section in each edition |
-| `run_wiktextract.py`, `extract_shards.py` | `--language-code pl` and the edition |
-| `download_and_extract.py` | Names, sizes and hashes of the dumps, and the reference dictionary |
+| `find_missing_pages.py`, `dumps_to_staging.py`, `run_all.py` | The complete Polish command. Another language uses `extract_pair.py` instead |
 | `build_staging.py`, `offline_pack.py`, `block_storage.py`, `make_base_pack.py` | The pair of editions, `pl` and `en`, and the notices |
-| `build_pack.py`, `read_pack.py` | The letters `ąćęłńóśźż`, used to search without accents |
+| `build_pack.py` | The letters `ąćęłńóśźż`, used to search without accents. `build_pair.py` reads them from `language.json` |
 
 ## The steps
 
@@ -48,6 +57,22 @@ form, and a rare word may be missing without being wrong.
 
 ### 3. Extract, and freeze the result
 
+Write `languages/CODE/language.json`. It has the code and the English name of the language, the
+heading that opens it in each edition, and the date of the Wiktionary files. Then run:
+
+```bash
+python3 1-extract/extract_pair.py --language CODE
+```
+
+It downloads both editions, reads them, compares their tables and writes one ZIP file with the
+records, the problems found and the first lists of probable mistakes. It needs Python 3.12 or
+newer, about 20 GB of disk and some hours. After an interruption the same command goes on.
+A bar shows each step, and `--watch` shows it in another terminal.
+
+Look at real entries before trusting the extractor. In Czech it left out every form equal to the
+title, so an empty cell and a nominative looked the same. `tables_cs.py` reads the parameters of
+the templates instead. `tables` in `language.json` names such a module.
+
 Publish the base pack with its hash. Every later stage starts from that file, so mistakes can
 be compared and the slow stage is not repeated.
 
@@ -68,6 +93,11 @@ Languages without cases need fewer cells, not another method. For languages with
 inflection, stages 2 and 3 may not be needed.
 
 ### 5. Fill the gaps in order of confidence
+
+Without a reference dictionary, the two editions can check each other, because they are written by
+different people. `compare_editions.py` does it: when they disagree, the inflection learnt from the
+words that are equal in both decides.
+
 
 1. A reference dictionary that agrees with every known form.
 2. The other edition, or pages of inflected forms that point to the word.

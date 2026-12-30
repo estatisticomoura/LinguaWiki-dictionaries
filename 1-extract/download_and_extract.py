@@ -244,7 +244,7 @@ def list_dates(edition, bases=BASES):
 def parse_sha1s(data, edition, date):
     result = {}
     prefix = f"{edition}wiktionary-{date}-pages-articles-multistream"
-    relevant = re.compile(re.escape(prefix) + (r"\.xml\.bz2" if edition=="pl" else r"\d+\.xml-p\d+p\d+\.bz2"))
+    relevant = re.compile(re.escape(prefix) + (r"\.xml\.bz2" if edition!="en" else r"\d+\.xml-p\d+p\d+\.bz2"))
     for line in data.decode("utf-8").splitlines():
         match = re.fullmatch(r"([0-9a-fA-F]{40})\s+\*?([^ /\\]+)", line.strip())
         if match:
@@ -254,10 +254,10 @@ def parse_sha1s(data, edition, date):
             if name in result and result[name] != sha.lower():
                 raise ValueError("Conflicting published checksums")
             result[name] = sha.lower()
-    if edition == "pl":
+    if edition != "en":
         name = prefix + ".xml.bz2"
         if name not in result:
-            raise ValueError("Polish complete articles dump not in checksum file")
+            raise ValueError("Complete articles dump not in checksum file")
         return [{"name": name, "sha1": result[name]}]
     pattern = re.compile(re.escape(prefix) + r"\d+\.xml-p(\d+)p(\d+)\.bz2")
     parts = []
@@ -289,7 +289,7 @@ def plan_edition(edition, date, bases=BASES):
                 for name, info in job.get("files", {}).items():
                     if job.get("status") == "done":
                         published[name] = info
-                    if re.fullmatch(re.escape(f"{wiki}-{date}-pages-articles-multistream") + (r"\.xml\.bz2" if edition=="pl" else r"\d+\.xml-p\d+p\d+\.bz2"), name):
+                    if re.fullmatch(re.escape(f"{wiki}-{date}-pages-articles-multistream") + (r"\.xml\.bz2" if edition!="en" else r"\d+\.xml-p\d+p\d+\.bz2"), name):
                         candidates.add(name)
             wanted = {v["name"] for v in files}
             if wanted != candidates or not wanted <= published.keys():
@@ -301,7 +301,7 @@ def plan_edition(edition, date, bases=BASES):
                     raise ValueError("Dump status size/checksum conflict")
                 # Start with the verified metadata mirror; fallback to the other.
                 f["urls"] = [f"{b}/{wiki}/{date}/{f['name']}" for b in (base, *[m for m in bases if m != base])]
-            if date==FROZEN_DATE:
+            if date==FROZEN_DATE and edition in FROZEN:
                 known={x["name"]:x for x in FROZEN[edition]}
                 if set(known)!=wanted:raise ValueError("Frozen source file set changed")
                 for f in files:
@@ -314,7 +314,7 @@ def plan_edition(edition, date, bases=BASES):
             if isinstance(e,(OSError,http.client.HTTPException)):
                 unavailable += 1
             errors.append(f"{url}: {e}")
-    if date == FROZEN_DATE and tuple(bases) == BASES:
+    if date == FROZEN_DATE and edition in FROZEN and tuple(bases) == BASES:
         # Only reuse known exact inputs if metadata cannot be retrieved.
         # An explicit inconsistency or changed dump must still be rejected.
         if unavailable == len(bases):

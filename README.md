@@ -14,6 +14,7 @@ not operate or endorse it.
 | Dictionary | Definitions in | Download | Made by |
 |---|---|---|---|
 | Polish | Polish and English | [pl-hybrid-3445b634be24efa9](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/pl-hybrid-3445b634be24efa9) | The process described here |
+| Czech | Czech and English | [cs-hybrid-c020e2349239c4e4](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/cs-hybrid-c020e2349239c4e4) | [Its own shorter process](languages/cs/README.md) |
 | English, Portuguese | The same language | [v0.6.0-prototype](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/v0.6.0-prototype) | [A simpler conversion](docs/REPRODUCE.md#english-and-portuguese) |
 
 These are prototypes. Read [what was measured and what was not](docs/QUALITY.md) before
@@ -43,7 +44,7 @@ starts from a frozen base pack. To start from the original Wiktionary files, see
 | `2-supplement` | Missing forms that a source confirms |
 | `3-inflect` | Missing forms from rules and analogy |
 | `4-pack` | Corrections and the final file |
-| `languages/pl` | Everything that belongs to one dictionary: versions, hashes, corrections, data |
+| `languages/pl`, `languages/cs` | Everything that belongs to one dictionary: versions, hashes, corrections, data |
 
 Programs are named after what they do. A name ending in `_pl` has rules of the Polish
 language inside.

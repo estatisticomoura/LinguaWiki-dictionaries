@@ -33,6 +33,13 @@ Leva alguns minutos. No final, o programa informa se o resultado é idêntico ao
 caminho parte de um pacote-base já extraído. O caminho completo, desde os arquivos do
 Wikcionário, leva horas e está em [REPRODUCE.md](REPRODUCE.md), em inglês.
 
+## O dicionário tcheco
+
+Ele reúne o Wikcionário tcheco e a parte tcheca do Wikcionário em inglês, sem misturar as definições.
+Não há aqui um dicionário de referência como o SGJP, então as formas foram só comparadas entre as duas
+edições. Os prováveis erros encontrados ainda não foram corrigidos. O processo, mais curto, está em
+[languages/cs/README.md](../languages/cs/README.md).
+
 ## Outros idiomas
 
 As quatro etapas foram organizadas para servir de modelo. Os programas têm nomes que dizem o

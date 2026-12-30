@@ -38,8 +38,18 @@ Shared parts:
 | `offline_pack.py`, `run_offline_pack.py`, `block_storage.py` | Format of the base pack |
 | `read_entry_pl.py`, `run_top100.py`, `query_samples.py`, `quality_gate.py` | Checks |
 | `verbs_pl.py`, `declension_pl.py`, `normalize_forms_pl.py`, `confirm_forms_pl.py`, `evaluate_forms_pl.py`, `check_forms_pl.py`, `sample_xml_pl.py` | Grammar labels, tests and shared functions. Their full enrichment of a single edition was an earlier method; the current process uses only parts of it |
+| `language.py` | Reads the settings of a language |
+| **`progress_bar.py`** | One fixed line with bar, count and time left. Every new program that takes more than a minute uses it |
 | `progress_display.py` | The progress shown on the screen |
 | **`build_from_kaikki.py`**, `build_single_pack.py` | Old method, only for the current English and Portuguese packs. Not for new languages |
+
+For any other language:
+
+| Program | What it does |
+|---|---|
+| **`extract_pair.py`** | Downloads and reads both editions of a language and writes one ZIP file |
+| `compare_editions.py` | Lists the forms that are probably wrong in each edition |
+| `tables_cs.py` | Reads the tables of Czech Wiktionary |
 
 Some messages and checkpoints mention other stage numbers. They come from the development of
 this folder and are not the four stages of the process.
@@ -71,7 +81,17 @@ this folder and are not the four stages of the process.
 | Program | What it does |
 |---|---|
 | **`build_pack.py`** | Writes the final dictionary |
+| `build_pair.py` | Writes the dictionary of a language from the extraction of its two editions, in one step |
 | **`corrections.py`** | Applies `fixes.csv` and `second-forms.csv` |
+
+## Speed
+
+- Long work is divided among processes. The number follows the threads of the processor and the free
+  memory, about 1.25 GB for each process. `--workers` changes it.
+- A graphics card does not help here. Reading pages, running their Lua modules, decompressing and writing
+  to SQLite are long chains of different decisions, and a card is fast at repeating one calculation.
+- It may help a future program that trains or runs a neural network, such as one for pronunciation. That program
+  must time a sample on the processor and on the card, use the faster one, and work without a card.
 
 ## In the main folder
 

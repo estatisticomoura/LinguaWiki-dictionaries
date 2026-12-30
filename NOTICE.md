@@ -3,7 +3,8 @@
 ## Wiktionary
 
 Definitions, examples, translations, pronunciations and most inflected forms come from the
-contributors of [Polish Wiktionary](https://pl.wiktionary.org/) and
+contributors of [Polish](https://pl.wiktionary.org/) and
+[Czech Wiktionary](https://cs.wiktionary.org/) and of
 [English Wiktionary](https://en.wiktionary.org/), under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The older English and
 Portuguese packs come from the English and [Portuguese](https://pt.wiktionary.org/) editions.
