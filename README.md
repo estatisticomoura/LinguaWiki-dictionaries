@@ -14,7 +14,7 @@ not operate or endorse it.
 | Dictionary | Definitions in | Download | Made by |
 |---|---|---|---|
 | Polish | Polish and English | [pl-hybrid-3445b634be24efa9](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/pl-hybrid-3445b634be24efa9) | The process described here |
-| Czech | Czech and English | [cs-hybrid-c020e2349239c4e4](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/cs-hybrid-c020e2349239c4e4) | [Its own shorter process](languages/cs/README.md) |
+| Czech | Czech and English | [cs-hybrid-53bceef32df31e01](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/cs-hybrid-53bceef32df31e01) | [Its own shorter process](languages/cs/README.md) |
 | Latin | English, from Wiktionary and from Lewis and Short | [la-hybrid-5f1cf8cbe3a39b82](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/la-hybrid-5f1cf8cbe3a39b82) | [Its own shorter process](languages/la/README.md) |
 | English, Portuguese | The same language | [v0.6.0-prototype](https://github.com/estatisticomoura/LinguaWiki-dictionaries/releases/tag/v0.6.0-prototype) | [A simpler conversion](docs/REPRODUCE.md#english-and-portuguese) |
 
