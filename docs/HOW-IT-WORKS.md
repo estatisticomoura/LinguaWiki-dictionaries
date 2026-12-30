@@ -15,21 +15,21 @@ say clearly when a form was not taken from a source.
 
 ```text
 Wiktionary dumps + SGJP
-   │  1. Extract   tools/run_polish_complete.py, tools/make_base_pack.py
+   │  1. Extract   1-extract/run_all.py, 1-extract/make_base_pack.py
    ▼
 Base pack
-   │  2. Supplement   tools/supplement/polish_pipeline.py
+   │  2. Supplement   2-supplement/run_supplement.py
    ▼
-data/pl/supplement.csv.gz
-   │  3. Inflect   tools/inflection/run.py
+languages/pl/supplement.csv.gz
+   │  3. Inflect   3-inflect/propose_forms.py
    ▼
 Proposed forms
-   │  4. Correct and pack   tools/build_compact_pack.py
+   │  4. Correct and pack   4-pack/build_pack.py
    ▼
 Published dictionary
 ```
 
-`build_polish.py` runs stages 3 and 4 from frozen results of stages 1 and 2.
+`build.py` runs stages 3 and 4 from frozen results of stages 1 and 2.
 
 ### 1. Extract
 

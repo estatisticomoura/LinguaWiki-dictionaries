@@ -28,12 +28,25 @@ git clone https://github.com/estatisticomoura/LinguaWiki-dictionaries.git
 cd LinguaWiki-dictionaries
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 build_polish.py
+python3 build.py pl
 ```
 
 The last line of the output says whether your file is identical to the published one. This
 starts from a frozen base pack. To start from the original Wiktionary files, see
 [REPRODUCE.md](docs/REPRODUCE.md).
+
+## Folders
+
+| Folder | Content |
+|---|---|
+| `1-extract` | From the Wiktionary files to a base pack |
+| `2-supplement` | Missing forms that a source confirms |
+| `3-inflect` | Missing forms from rules and analogy |
+| `4-pack` | Corrections and the final file |
+| `languages/pl` | Everything that belongs to one dictionary: versions, hashes, corrections, data |
+
+Programs are named after what they do. A name ending in `_pl` has rules of the Polish
+language inside.
 
 ## Documentation
 
@@ -41,9 +54,11 @@ starts from a frozen base pack. To start from the original Wiktionary files, see
 |---|---|
 | [HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | What happens to the data, and why was it done this way? |
 | [REPRODUCE.md](docs/REPRODUCE.md) | How do I repeat each step? |
+| [PROGRAMS.md](docs/PROGRAMS.md) | What does each program do, and in which order? |
+| [ADD-A-LANGUAGE.md](docs/ADD-A-LANGUAGE.md) | How do I make a dictionary of another language? |
 | [SOURCES.md](docs/SOURCES.md) | Where does the data come from, and what may I do with it? |
 | [QUALITY.md](docs/QUALITY.md) | How good is it, and where does it fail? |
-| [INFLECTION.md](docs/INFLECTION.md) | How are missing forms found? How do I add a language? |
+| [INFLECTION.md](docs/INFLECTION.md) | How are missing forms found? |
 | [CORRECTIONS.md](docs/CORRECTIONS.md) | Which source mistakes are corrected? |
 | [PACK-FORMAT.md](docs/PACK-FORMAT.md) | How do I read the file in my own program? See also [read_pack.py](read_pack.py). |
 

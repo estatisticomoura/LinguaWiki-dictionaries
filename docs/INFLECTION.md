@@ -1,6 +1,6 @@
 # Inflection engine
 
-`tools/inflection` fills missing inflected forms and lists source forms that look
+`3-inflect` fills missing inflected forms and lists source forms that look
 wrong. It writes proposals to CSV files and never changes the pack.
 
 ## Method
@@ -25,19 +25,19 @@ wrong. It writes proposals to CSV files and never changes the pack.
 | File | Role |
 |---|---|
 | `core.py` | Learning, measuring, conflict checks and suspect forms. No language in it. |
-| `polish.py` | Polish slots, SGJP access, genders, limits and special rules. |
-| `pack.py` | Reads noun entries from a LinguaWiki pack. |
-| `run.py` | Command line. |
+| `nouns_pl.py` | Polish slots, SGJP access, genders, limits and special rules. |
+| `read_nouns_pl.py` | Reads noun entries from a LinguaWiki pack. |
+| `propose_forms.py` | Command line. `--language` chooses the two files above. |
 
 ## Run
 
 ```bash
 pip install -r requirements.txt
-python3 tools/inflection/run.py --pack PACK.sqlite --supplement supplement.csv --words WORDS.txt --out OUTPUT_FOLDER
-python3 -m unittest discover -s tools -p 'test_inflection.py'
+python3 3-inflect/propose_forms.py --pack PACK.sqlite --supplement supplement.csv --words WORDS.txt --out OUTPUT_FOLDER
+python3 -m unittest discover -s 3-inflect -t 3-inflect
 ```
 
-`supplement.csv` is `data/pl/supplement.csv.gz`, uncompressed. `--words` accepts an
+`supplement.csv` is `languages/pl/supplement.csv.gz`, uncompressed. `--words` accepts an
 optional word list that enlarges the training set; inflected forms still come
 only from SGJP. A full run takes about one minute.
 
@@ -46,25 +46,8 @@ entry), `suspects.csv` (source forms to review) and `report.json` (measurements)
 
 The measurements are in [QUALITY.md](QUALITY.md).
 
-## Adding a language
-
-Write a module with the same interface as `polish.py`:
-
-1. the slots of a paradigm and how source labels map to them;
-2. access to a reference dictionary, if one exists;
-3. word classes that change the inflection, such as gender or declension;
-4. limits chosen on the development half;
-5. rules for exceptions, each justified by a measured failure.
-
-Without a reference dictionary, `SuffixModel` can learn from the complete tables of
-Wiktionary itself. Its mistakes are then learnt too, so limits must be stricter.
-Languages without case need fewer slots, not a different method.
-
-Check the licence of every reference before using it. See the rule in
-[SOURCES.md](SOURCES.md).
-
-`tools/build_compact_pack.py` puts `cells.csv` and the plural notes of `records.csv`
-into the pack. See [PACK-FORMAT.md](PACK-FORMAT.md).
+`4-pack/build_pack.py` puts `cells.csv` and the plural notes of `records.csv` into the pack.
+For another language, see [ADD-A-LANGUAGE.md](ADD-A-LANGUAGE.md).
 
 ## Not done yet
 

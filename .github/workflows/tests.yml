@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python3 -m pip install -r requirements.txt lxml
-      - run: python3 -m unittest discover -s tools/tests -t tools/tests
-      - run: python3 -m unittest discover -s tools -t tools
-      - run: python3 -m unittest discover -s tools/supplement -t tools/supplement
+      - run: python3 -m unittest discover -s 1-extract/tests -t 1-extract/tests
+      - run: python3 -m unittest discover -s 2-supplement -t 2-supplement
+      - run: python3 -m unittest discover -s 3-inflect -t 3-inflect
+      - run: python3 -m unittest discover -s 4-pack -t 4-pack

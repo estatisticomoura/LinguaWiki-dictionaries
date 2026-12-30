@@ -14,7 +14,7 @@
 only its headwords. Every form learnt from them comes from SGJP.
 
 Wiktextract, Wikitextprocessor and Scribunto are downloaded at fixed revisions by
-`tools/run_polish_local.py`. They are programs, not data in the dictionary.
+`1-extract/download_and_extract.py`. They are programs, not data in the dictionary.
 
 ## Rule for new sources
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Look up one word in a LinguaWiki pack. Also the shortest description of the format.
 
-    python3 read_pack.py build/polish/polish.sqlite kot
-    python3 read_pack.py build/polish/polish.sqlite kot --json
+    python3 read_pack.py build/pl/dictionary.sqlite kot
+    python3 read_pack.py build/pl/dictionary.sqlite kot --json
 """
 import argparse
 from contextlib import closing

@@ -2,12 +2,12 @@
 
 Some Wiktionary tables contain misspellings or forms in the wrong cell. The mistakes found by
 comparing the December 2026 dumps with SGJP were reported to both Wiktionaries, except 29 cells
-with an empty `reported` column. Until each one is fixed there, `tools/build_compact_pack.py` corrects it while building the pack.
+with an empty `reported` column. Until each one is fixed there, `4-pack/build_pack.py` corrects it while building the pack.
 
 | File | Content |
 |---|---|
-| `tools/corrections/pl-fixes.csv` | 1,668 cells in 446 entries: the exact source form and its replacement |
-| `tools/corrections/pl-second-forms.csv` | 332 accepted variants of 262 nouns that one Wiktionary omits |
+| `languages/pl/fixes.csv` | 1,668 cells in 446 entries: the exact source form and its replacement |
+| `languages/pl/second-forms.csv` | 332 accepted variants of 262 nouns that one Wiktionary omits |
 
 ## Fixes
 
@@ -30,7 +30,7 @@ A rule names the edition, headword, part of speech, grammatical tags and the exa
 Every build writes `OUTPUT.corrections.csv`. To check a pack without building:
 
 ```bash
-cd tools && python3 -m corrections PACK.sqlite
+python3 4-pack/corrections.py PACK.sqlite
 ```
 
 If an editor explains that a form was right, delete its line. `--no-corrections` builds the

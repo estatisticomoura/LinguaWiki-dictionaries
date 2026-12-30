@@ -1,7 +1,7 @@
 # Licence of the data and documentation
 
-The dictionaries published as release files, the files in `data/`, the correction lists in
-`tools/corrections/*.csv` and the documentation are distributed under the
+The dictionaries published as release files, the CSV files in `languages/`
+and the documentation are distributed under the
 [Creative Commons Attribution-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-sa/4.0/legalcode)
 (CC BY-SA 4.0).
 

@@ -26,7 +26,7 @@ git clone https://github.com/estatisticomoura/LinguaWiki-dictionaries.git
 cd LinguaWiki-dictionaries
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 build_polish.py
+python3 build.py pl
 ```
 
 Leva alguns minutos. No final, o programa informa se o resultado é idêntico ao publicado. Esse

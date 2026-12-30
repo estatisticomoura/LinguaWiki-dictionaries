@@ -1,7 +1,7 @@
 # Pack format
 
 The dictionary is a SQLite database, compressed with gzip for download. Its schema is
-`linguawiki.compact.v1`, written by `tools/build_compact_pack.py`.
+`linguawiki.compact.v1`, written by `4-pack/build_pack.py`.
 
 ## Layout
 
@@ -24,8 +24,8 @@ has a `definition`, and usually examples and labels.
 library only:
 
 ```bash
-python3 read_pack.py build/polish/polish.sqlite kot
-python3 read_pack.py build/polish/polish.sqlite kot --json
+python3 read_pack.py build/pl/dictionary.sqlite kot
+python3 read_pack.py build/pl/dictionary.sqlite kot --json
 ```
 
 ## Marks in the tables

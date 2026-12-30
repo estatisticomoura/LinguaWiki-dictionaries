@@ -17,7 +17,7 @@ How to read this:
 - The engine gives no answer for the other entries, which keep their gaps.
 - The reserved half was seen while earlier versions of the rules were written. A new sample
   is needed before quoting these numbers as independent accuracy.
-- `build_polish.py` recalculates them. See `build/polish/engine/report.json`.
+- `build.py` recalculates them. See `build/pl/engine/report.json`.
 
 Nouns with every applicable form:
 
@@ -40,5 +40,5 @@ The last line also counts words that have only a singular or only a plural.
 ## Mistakes found in the sources
 
 The comparison led to 1,668 corrected cells in 446 entries, listed in
-[`pl-fixes.csv`](../tools/corrections/pl-fixes.csv). 1,639 of these cells were reported to
+[`fixes.csv`](../languages/pl/fixes.csv). 1,639 of these cells were reported to
 the two Wiktionaries. The column `reported` has the date.
