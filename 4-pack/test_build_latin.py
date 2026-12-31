@@ -54,6 +54,33 @@ class LatinTest(unittest.TestCase):
     def test_quotation_marks_around_an_example_are_removed(self):
         self.assertEqual(["a b", "a", '"a" b', ""], [L.unquoted(x) for x in ('"a b"', "“a", '"a" b', "")])
 
+    def article(self, **more):
+        article = L.Wiktionary({"word": "tenacia", "pos": "noun", "senses": [{"glosses": ["x"]}], "forms": [
+            {"form": "tenācia", "tags": ["canonical"]}, {"form": "tenāciōrum", "source": "declension", "tags": ["genitive", "plural"]}]})
+        article.rest |= {"principal": "tenācia, tenāciae", "features": ["feminine"]} | more
+        return article
+
+    def fix(self, what, old, new, principal=""):
+        return {"what": what, "old": old, "new": new, "principal": principal}
+
+    def test_a_table_is_built_again(self):
+        article = self.article()
+        self.assertTrue(L.correct(article, self.fix("table", "1", "tenāci")))
+        self.assertIn({"form": "tenāciārum", "tags": ["genitive", "plural"]}, article.forms)
+        self.assertFalse(L.correct(article, self.fix("table", "1", "tenāci")))
+
+    def test_a_fix_is_only_for_its_word(self):
+        self.assertFalse(L.correct(self.article(), self.fix("gender", "", "masculine", "tenācia, tenāciōrum")))
+        article = self.article()
+        self.assertTrue(L.correct(article, self.fix("gender", "", "masculine")))
+        self.assertEqual(["masculine"], article.rest["features"])
+
+    def test_long_vowels_change_every_form(self):
+        article = self.article(pronunciations=[["/x/", []]])
+        L.correct(article, self.fix("vowels", "tenāci", "tenaci"))
+        self.assertEqual(("tenacia", "tenacia, tenaciae", "tenaciōrum"), (article.head, article.rest["principal"], article.forms[0]["form"]))
+        self.assertNotIn("pronunciations", article.rest)
+
     def test_forms_lead_to_their_word_without_long_vowels(self):
         found = {row[0] for row in self.pack.db.execute("SELECT form FROM surface")}
         self.assertLessEqual({"amaui", "amasset"}, found)

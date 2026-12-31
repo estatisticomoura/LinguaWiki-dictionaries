@@ -44,7 +44,7 @@ edições. Os erros claros, 475 formas, foram corrigidos depois de uma segunda c
 
 Ele traz a parte latina do Wikcionário em inglês e o dicionário de Lewis e Short, de 1879, lado a lado e sem misturar os textos.
 O LEMLAT, com autorização do autor, serviu só para conferir as formas: nada dele está no dicionário.
-As vogais longas não foram conferidas com outra fonte. O processo está em
+As declinações, os gêneros e parte das vogais longas foram comparados com dicionários impressos, o que levou a 240 correções. O processo está em
 [languages/la/README.md](../languages/la/README.md).
 
 ## Outros idiomas

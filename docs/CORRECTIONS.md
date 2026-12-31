@@ -7,6 +7,7 @@ with an empty `reported` column. Until each one is fixed there, `4-pack/build_pa
 | File | Content |
 |---|---|
 | `languages/pl/fixes.csv` | 1,668 cells in 446 entries: the exact source form and its replacement |
+| `languages/la/fixes.csv` | 240 corrections of 220 Latin titles, in a format of its own: what changes, the old text and the new one |
 | `languages/pl/second-forms.csv` | 332 accepted variants of 262 nouns that one Wiktionary omits |
 
 ## Fixes

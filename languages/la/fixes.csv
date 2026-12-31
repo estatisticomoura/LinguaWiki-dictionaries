@@ -1,0 +1,241 @@
+word,principal,what,old,new,reason
+aedifex,,gender,,masculine,Gaffiot; Lewis and Short
+dodrans,,gender,,masculine,Gaffiot; Lewis and Short
+etesiae,,gender,,masculine,Gaffiot; Lewis and Short
+palaestrita,,gender,,masculine,Gaffiot; Lewis and Short
+procursator,,gender,,masculine,Gaffiot; Lewis and Short
+socondios,,gender,,masculine,Gaffiot; Lewis and Short
+stelio,,gender,,masculine,Gaffiot; Lewis and Short
+succursor,,gender,,masculine,Gaffiot; Lewis and Short
+origa,,gender,,masculine,Gaffiot; Lewis and Short
+Arauris,,gender,,masculine,Gaffiot; Lewis and Short
+Oeniadae,,gender,,masculine,Gaffiot; Lewis and Short
+Phycus,,gender,,masculine,Gaffiot; Lewis and Short
+Sicoris,,gender,,masculine,Gaffiot; Lewis and Short
+fabricensis,,gender,,masculine,Gaffiot; Lewis and Short
+mascarpio,,gender,,masculine,Gaffiot; Lewis and Short
+pheleta,,gender,,masculine,Gaffiot; Lewis and Short
+alopecuros,,gender,,feminine,Gaffiot; Lewis and Short
+aphractus,,gender,,feminine,Gaffiot; Lewis and Short
+bratus,,gender,,feminine,Gaffiot; Lewis and Short
+miltos,,gender,,feminine,Gaffiot; Lewis and Short
+profligatio,,gender,,feminine,Gaffiot; Lewis and Short
+pseudoprophetia,,gender,,feminine,Gaffiot; Lewis and Short
+sabucus,,gender,,feminine,Gaffiot; Lewis and Short
+servulicola,,gender,,feminine,Gaffiot; Lewis and Short
+sycaminus,,gender,,feminine,Gaffiot; Lewis and Short
+Acrocorinthus,,gender,,feminine,Gaffiot; Lewis and Short
+Aegates,,gender,,feminine,Gaffiot; Lewis and Short
+Argentoratus,,gender,,feminine,Gaffiot; Lewis and Short
+Azorus,,gender,,feminine,Gaffiot; Lewis and Short
+Calydon,,gender,,feminine,Gaffiot; Lewis and Short
+Passaron,,gender,,feminine,Gaffiot; Lewis and Short
+Pleuron,,gender,,feminine,Gaffiot; Lewis and Short
+Tartessus,,gender,,feminine,Gaffiot; Lewis and Short
+aegilops,,gender,,feminine,Gaffiot; Lewis and Short
+chrysocanthos,,gender,,feminine,Gaffiot; Lewis and Short
+cissos,,gender,,feminine,Gaffiot; Lewis and Short
+lathyros,,gender,,feminine,Gaffiot; Lewis and Short
+nilios,,gender,,feminine,Gaffiot; Lewis and Short
+propolis,,gender,,feminine,Gaffiot; Lewis and Short
+choragium,,gender,,neuter,Gaffiot; Lewis and Short
+phonema,,gender,,neuter,Gaffiot; Lewis and Short
+aborsus,"aborsus, aborsī",table,4,abors,Gaffiot; Lewis and Short
+ludificatus,"lūdificātus, lūdificātī",table,4,lūdificāt,Gaffiot; Lewis and Short
+obauditus,"obaudītus, obaudītī",table,4,obaudīt,Gaffiot; Lewis and Short
+traditus,"traditus, traditī",table,4,trādit,Gaffiot; Lewis and Short
+aquiductus,"aquiductus, aquiductī",table,4,aquiduct,Gaffiot; Lewis and Short
+tenacia,"tenācia, tenāciae",table,1,tenāci,Gaffiot; Lewis and Short
+Maracanda,,table,2 neuter plural,Maracand,Gaffiot; Lewis and Short
+Sybota,,table,2 neuter plural,Sybot,Gaffiot; Lewis and Short
+frigedo,,forms,frīgēdōn,frīgēdin,Gaffiot; Lewis and Short
+frigedo,,principal,,"frīgēdō, frīgēdinis",Gaffiot; Lewis and Short
+desuetudo,,forms,dēsuētūdinium,dēsuētūdinum,Gaffiot; Lewis and Short
+ponto,"pontō, pontōnis",forms,pontōnium,pontōnum,Gaffiot; Lewis and Short
+mapalia,,forms,mapāliōrum,mapālium,Gaffiot; Lewis and Short
+mapalia,,forms,mapāliīs,mapālibus,Gaffiot; Lewis and Short
+mapalia,,principal,,"mapālia, mapālium",Gaffiot; Lewis and Short
+mapalia,,class,,third declension,Gaffiot; Lewis and Short
+praetendo,,forms,praetetend,praetend,Gaffiot; Lewis and Short
+praetendo,,principal,,"praetendō, praetendere, praetendī, praetentum or praetēnsum",Gaffiot; Lewis and Short
+exveho,,forms,ēvē̆xī(?=[iīeē]),ēvē̆x,slip in the table
+exveho,,principal,,"exvehō, exvehere, ēvē̆xī, ēvectum",slip in the table
+cohorresco,,forms,cohorruī(?=[iīeē]),cohorru,slip in the table
+tulo,,forms,tētūli(?=[iīeē]),tetul,Gaffiot; Lewis and Short
+tulo,,forms,tūli.*,,Gaffiot; Lewis and Short
+tulo,,principal,,"tulō, tulere, tetulī",Gaffiot; Lewis and Short
+praeiacio,,forms,praeiaēc,praeiēc,slip in the table
+praeiacio,,forms,praeiaect,praeiect,slip in the table
+praeiacio,,principal,,"praeiaciō, praeiacere, praeiēcī, praeiectum",slip in the table
+praejacio,,forms,praejaēc,praejēc,slip in the table
+praejacio,,forms,praejaect,praeject,slip in the table
+praejacio,,principal,,"praejaciō, praejacere, praejēcī, praejectum",slip in the table
+appetisso,,forms,^ap(?=et),app,slip in the table
+appetisso,,principal,,"appetissō, appetissere, appetissīvī or appetissiī or appetissī, appetessītum",slip in the table
+duellator,,principal,,"duellātor, duellātōris",slip in the table
+candelaber,,principal,,"candēlāber, candēlābrī",slip in the table
+Cimber,"Cimber, Cimberī",forms,Cimber(?=.),Cimbr,Gaffiot; Lewis and Short
+Cimber,"Cimber, Cimberī",principal,,"Cimber, Cimbrī",Gaffiot; Lewis and Short
+pugillaria,,principal,,"pugillāria, pugillārium",slip in the table
+pugnantia,"pugnantia, pugnantiais",principal,,"pugnantia, pugnantium",slip in the table
+Crepuscus,,principal,,"Crepuscus, Crepuscī",slip in the table
+Leon,,principal,,"Leōn, Leōntis",Gaffiot; Lewis and Short
+Balletium,,forms,Ballat,Ballet,slip in the table
+Balletium,,principal,,"Balletium, Balletiī or Balletī",slip in the table
+Barbaruta,,forms,Barabrut,Barbarut,slip in the table
+Estlandia,,forms,Est[oō]ni,Estlandi,slip in the table
+allevator,,forms,absolūt,allevāt,slip in the table
+asinusca,,forms,atrusc,asinusc,slip in the table
+biographicus,,forms,biolgraph,biograph,slip in the table
+canterius,,forms,canthēr,cantēr,slip in the table
+incumbo,,forms,incumbu,incubu,slip in the table
+selinophyllon,,forms,selinohyll,selinophyll,slip in the table
+semibos,,forms,sēmi-b,sēmib,slip in the table
+sepulto,,forms,septult,sepult,slip in the table
+vilipendo,,forms,^pepend,vilipepend,slip in the table
+vilipendo,,forms,^pēns,vilipēns,slip in the table
+inclamito,,forms,^clāmit,inclāmit,slip in the table
+haveo,,forms,^av,hav,slip in the table
+armentarius,"armentārius, armentāria, armentārium",forms,arcuāri,armentāri,slip in the table
+inequitandus,,principal,,"inequitandus, inequitanda, inequitandum",slip in the table
+minumus,,principal,,"minumus, minuma, minumum",slip in the table
+occepto,,principal,,"occeptō, occeptāre, occeptāvī, occeptātum",slip in the table
+quotusquisque,,principal,,"quotusquisque, quotaquaeque, quotumquidque",slip in the table
+quadrigatus,"quadrigatus, qadrīgāta, qadrīgātum",principal,,"quadrīgātus, quadrīgāta, quadrīgātum",slip in the table
+quadrigatus,"quadrīgātus, quadrīgāta, quadrīgātum",head,,quadrīgātus,slip in the table
+portatio,,vowels,portati,portāti,Gaffiot; Lewis and Short
+runcatio,,vowels,runcati,runcāti,Gaffiot; Lewis and Short
+disturbatio,,vowels,disturbati,disturbāti,Gaffiot; Lewis and Short
+obauditio,,vowels,obauditi,obaudīti,Gaffiot; Lewis and Short
+subauditio,,vowels,subauditi,subaudīti,Gaffiot; Lewis and Short
+exquisitio,,vowels,exquisiti,exquīsīti,Gaffiot; Lewis and Short
+supplantator,,vowels,supplantat,supplantāt,Gaffiot; Lewis and Short
+turbamentum,,vowels,turbament,turbāment,Gaffiot; Lewis and Short
+pulpamentum,,vowels,pulpament,pulpāment,Gaffiot; Lewis and Short
+Donatus,"Donatus, Donatī",vowels,Donat,Dōnāt,Gaffiot; Lewis and Short
+Latinus,"Latinus, Latinī","vowels, same sounds",Latin,Latīn,Gaffiot; Lewis and Short
+impacatus,,vowels,impacat,impācāt,Gaffiot; Lewis and Short
+abusive,,vowels,abusive,abūsīvē,Gaffiot; Lewis and Short
+augurato,,vowels,augurato,augurātō,Gaffiot; Lewis and Short
+inaugurato,,vowels,inaugurato,inaugurātō,Gaffiot; Lewis and Short
+veretrum,,vowels,veretr,verētr,Gaffiot; Lewis and Short
+irrisibilis,,vowels,irrisib,irrīsib,Gaffiot; Lewis and Short
+setula,,vowels,setul,sētul,Gaffiot; Lewis and Short
+Tubero,,vowels,Tuber,Tūber,Gaffiot; Lewis and Short
+Erigone,,vowels,Erigone,Ērigonē,Gaffiot; Lewis and Short
+Melanippe,,"vowels, same sounds",Melanippe,Melanippē,Gaffiot; Lewis and Short
+Isocrates,,vowels,Isocrat,Īsocrat,Gaffiot; Lewis and Short
+latericius,,vowels,laterici,laterīci,Gaffiot; Lewis and Short
+significatus,"significatus, significatūs","vowels, same sounds",significat,significāt,Gaffiot; Lewis and Short
+feminal,"feminal, feminālis",vowels,femin,fēmin,Gaffiot; Lewis and Short
+supra-,,"vowels, same sounds",supra,suprā,Gaffiot; Lewis and Short
+suspiciosus,,vowels,suspici,suspīci,Gaffiot; Lewis and Short
+duellator,,class,,third declension,slip in the table
+Achilleis,,vowels,Achille,Achillē,Gaffiot; Lewis and Short; Porto Editora 2001
+Ambivareti,,vowels,Ambivare,Ambivarē,Gaffiot; Lewis and Short; Porto Editora 2001
+Anapus,,vowels,Ana,Anā,Gaffiot; Lewis and Short; Porto Editora 2001
+Apuleius,,vowels,A,Ā,Gaffiot; Lewis and Short; Porto Editora 2001
+Atina,,vowels,A,Ā,Gaffiot; Lewis and Short; Porto Editora 2001
+Caelestinus,,vowels,Caelesti,Caelestī,Gaffiot; Lewis and Short; Porto Editora 2001
+Chrysas,,vowels,Chry,Chrȳ,Gaffiot; Lewis and Short; Porto Editora 2001
+Cyprianus,,vowels,Cypria,Cypriā,Gaffiot; Lewis and Short; Porto Editora 2001
+Epidicus,,vowels,Epidī,Epidi,Gaffiot; Lewis and Short; Porto Editora 2001
+Genava,,vowels,Gena,Genā,Gaffiot; Lewis and Short; Porto Editora 2001
+Genusus,,vowels,Genū,Genu,Gaffiot; Lewis and Short; Porto Editora 2001
+Idaeus,,vowels,I,Ī,Gaffiot; Lewis and Short; Porto Editora 2001
+Iolaus,,vowels,Iola,Iolā,Gaffiot; Lewis and Short; Porto Editora 2001
+Iordanes,,vowels,Iorda,Iordā,Gaffiot; Lewis and Short; Porto Editora 2001
+Jordanes,,vowels,Jorda,Jordā,Gaffiot; Lewis and Short; Porto Editora 2001
+Ladon,,vowels,La,Lā,Gaffiot; Lewis and Short; Porto Editora 2001
+Laletania,,vowels,Laleta,Lalētā,Gaffiot; Lewis and Short; Porto Editora 2001
+Leander,,vowels,Le,Lē,Gaffiot; Lewis and Short; Porto Editora 2001
+Mago,,vowels,Ma,Mā,Gaffiot; Lewis and Short; Porto Editora 2001
+Nicander,,vowels,Ni,Nī,Gaffiot; Lewis and Short; Porto Editora 2001
+Noreia,,vowels,Nore,Norē,Gaffiot; Lewis and Short; Porto Editora 2001
+Ophion,,vowels,Ophi,Ophī,Gaffiot; Lewis and Short; Porto Editora 2001
+Phegeus,,vowels,Phe,Phē,Gaffiot; Lewis and Short; Porto Editora 2001
+Picentia,,vowels,Pi,Pī,Gaffiot; Lewis and Short; Porto Editora 2001
+Sardanapalus,,vowels,Sardānapa,Sardānapā,Gaffiot; Lewis and Short; Porto Editora 2001
+Sena,,vowels,Se,Sē,Gaffiot; Lewis and Short; Porto Editora 2001
+Timagenes,,vowels,Tīma,Tīmā,Gaffiot; Lewis and Short; Porto Editora 2001
+adjumentum,,vowels,adju,adjū,Gaffiot; Lewis and Short; Porto Editora 2001
+adjuro,,vowels,adju,adjū,Gaffiot; Lewis and Short; Porto Editora 2001
+centurionatus,,vowels,centurio,centuriō,Gaffiot; Lewis and Short; Porto Editora 2001
+cisiarius,,vowels,cisia,cisiā,Gaffiot; Lewis and Short; Porto Editora 2001
+cogitatus,,vowels,cōgita,cōgitā,Gaffiot; Lewis and Short; Porto Editora 2001
+comitialis,,vowels,comitia,comitiā,Gaffiot; Lewis and Short; Porto Editora 2001
+cosmographia,,vowels,cosmōgraphī,cosmographi,Gaffiot; Lewis and Short; Porto Editora 2001
+crocio,,vowels,cro,crō,Gaffiot; Lewis and Short; Porto Editora 2001
+demadesco,,vowels,de,dē,Gaffiot; Lewis and Short; Porto Editora 2001
+deminutivus,,vowels,dēminu,dēminū,Gaffiot; Lewis and Short; Porto Editora 2001
+echinatus,,vowels,echi,echī,Gaffiot; Lewis and Short; Porto Editora 2001
+ficedula,,vowels,fīce,fīcē,Gaffiot; Lewis and Short; Porto Editora 2001
+humectatio,,vowels,hu,hū,Gaffiot; Lewis and Short; Porto Editora 2001
+iambeus,,vowels,iambe,iambē,Gaffiot; Lewis and Short; Porto Editora 2001
+indusiarius,,vowels,indu,indū,Gaffiot; Lewis and Short; Porto Editora 2001
+indusium,,vowels,indu,indū,Gaffiot; Lewis and Short; Porto Editora 2001
+inurbane,,vowels,inurbāne,inurbānē,Gaffiot; Lewis and Short; Porto Editora 2001
+meamet,,vowels,mea,meā,Gaffiot; Lewis and Short; Porto Editora 2001
+meliuscule,,vowels,meliuscule,meliusculē,Gaffiot; Lewis and Short; Porto Editora 2001
+muraena,,vowels,mu,mū,Gaffiot; Lewis and Short; Porto Editora 2001
+natus,,vowels,na,nā,Gaffiot; Lewis and Short; Porto Editora 2001
+pardalis,,vowels,pardā,parda,Gaffiot; Lewis and Short; Porto Editora 2001
+pavus,,vowels,pa,pā,Gaffiot; Lewis and Short; Porto Editora 2001
+praefinio,,vowels,praefi,praefī,Gaffiot; Lewis and Short; Porto Editora 2001
+progredio,,vowels,pro,prō,Gaffiot; Lewis and Short; Porto Editora 2001
+protollo,,vowels,pro,prō,Gaffiot; Lewis and Short; Porto Editora 2001
+rationabiliter,,vowels,rationa,ratiōnā,Gaffiot; Lewis and Short; Porto Editora 2001
+scazon,,vowels,sca,scā,Gaffiot; Lewis and Short; Porto Editora 2001
+sessimonium,,vowels,sessimo,sessimō,Gaffiot; Lewis and Short; Porto Editora 2001
+sicilicula,,vowels,sici,sīcī,Gaffiot; Lewis and Short; Porto Editora 2001
+sicilio,,vowels,sici,sīcī,Gaffiot; Lewis and Short; Porto Editora 2001
+sicilis,,vowels,sici,sīcī,Gaffiot; Lewis and Short; Porto Editora 2001
+sideror,,vowels,sīdē,sīde,Gaffiot; Lewis and Short; Porto Editora 2001
+significatorius,,vowels,significāto,significātō,Gaffiot; Lewis and Short; Porto Editora 2001
+sobrinus,,vowels,so,sō,Gaffiot; Lewis and Short; Porto Editora 2001
+sororius,,vowels,soro,sorō,Gaffiot; Lewis and Short; Porto Editora 2001
+succlamatio,,vowels,succla,succlā,Gaffiot; Lewis and Short; Porto Editora 2001
+sycomorus,,vowels,sy,sȳ,Gaffiot; Lewis and Short; Porto Editora 2001
+tribunicius,,vowels,tribūni,tribūnī,Gaffiot; Lewis and Short; Porto Editora 2001
+trietericus,,vowels,triete,trietē,Gaffiot; Lewis and Short; Porto Editora 2001
+zaplutus,,vowels,za,zā,Gaffiot; Lewis and Short; Porto Editora 2001
+sobrina,,vowels,so,sō,Same stem as sobrinus
+consobrinus,,vowels,cōnso,cōnsō,Same stem as sobrinus
+consobrina,,vowels,cōnso,cōnsō,Same stem as sobrinus
+deminutivum,,vowels,dēminu,dēminū,Same stem as deminutivus
+diminutivus,,vowels,dīminu,dīminū,Same stem as deminutivus
+diminutivum,,vowels,dīminu,dīminū,Same stem as deminutivus
+praefinitus,,vowels,praefi,praefī,Same stem as praefinio
+praefiniturus,,vowels,praefi,praefī,Same stem as praefinio
+sicilimentum,,vowels,sici,sīcī,Same stem as sicilis
+humecto,,vowels,hu,hū,Same stem as humectatio
+humectans,,vowels,hu,hū,Same stem as humectatio
+humectandus,,vowels,hu,hū,Same stem as humectatio
+humectatus,,vowels,hu,hū,Same stem as humectatio
+humectaturus,,vowels,hu,hū,Same stem as humectatio
+sicilis,,vowels,sīcil,sīcīl,Table against its own title
+correctivus,,vowels,corrēcti,corrēctī,The suffix -īvus
+defectivus,,vowels,dēfecti,dēfectī,Table against its own title
+strenuosus,,vowels,strēnuo,strēnuō,The suffix -ōsus
+parochialis,,vowels,parochia,parochiā,The suffix -ālis
+intracontinentalis,,vowels,intracontinenta,intracontinentā,The suffix -ālis
+superarcanus,,vowels,superarca,superarcā,The suffix -ānus
+aucopolitanus,,vowels,aucopolita,aucopolitā,The suffix -ānus
+emphyteutarius,,vowels,emphyteuta,emphyteutā,The suffix -ārius
+sententiarius,,vowels,sententia,sententiā,The suffix -ārius
+adblatero,,vowels,adblaterat(?=[uū]),adblaterāt,The ending of the first conjugation
+galaticor,,vowels,galaticat(?=[uū]),galaticāt,The ending of the first conjugation
+thauma,,forms,thaumati$,thaumatī,The ending of the third declension
+Minois,,forms,Minoidi$,Minoidī,The ending of the third declension
+resilio,,forms,resilīvisti$,resilīvistī,The ending of the perfect
+Curculio,,vowels,Curcū,Curcu,Gaffiot; Lewis and Short; Cassell 1897; the noun curculiō
+tago,,vowels,tāg,tag,Gaffiot; Lewis and Short; Cassell 1897
+Linus,,vowels,Lī,Li,Gaffiot; Lewis and Short; Cassell 1897; Greek Λίνος
+Appuleius,,vowels,Appū,Appu,Gaffiot; Lewis and Short; Cassell 1897
+Atys,,vowels,Āt,At,Gaffiot; Lewis and Short; Cassell 1897
+Atys,,vowels,Atȳs,Atys,Gaffiot; Lewis and Short; Cassell 1897
+Damascus,,vowels,Dā,Da,Gaffiot; Lewis and Short; Cassell 1897
+mantelum,,vowels,mante,mantē,Gaffiot; Lewis and Short; Cassell 1897
+posteaquam,,vowels,postea,posteā,Gaffiot; Lewis and Short; Cassell 1897
+ravis,,vowels,ra,rā,Gaffiot; Lewis and Short; Porto Editora 2001; Cassell 1897
+Terina,,vowels,Teri,Terī,Gaffiot; Lewis and Short; Cassell 1897

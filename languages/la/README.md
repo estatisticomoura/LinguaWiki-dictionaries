@@ -9,6 +9,9 @@ Lewis and Short and 1,961,300 inflected forms, in 40 MB.
 |---|---|---|
 | English Wiktionary, dump of 1 December 2026 | Definitions, examples, pronunciations and tables | CC BY-SA 4.0 |
 | [Lewis and Short, *A Latin Dictionary*](https://github.com/PerseusDL/lexica) (1879), Perseus Digital Library | Its whole text, as a second dictionary | CC BY-SA 4.0 |
+| [Gaffiot](https://github.com/Gaffiot/digital-gaffiot-json), digital edition of 2016 | Only checks genders, declensions and long vowels. Nothing from it is in the pack | CC BY-NC-ND 4.0 |
+| *Dicionário de Latim-Português*, Porto Editora, 2nd edition, 2001 | Only checks doubtful long vowels. Nothing from it is in the pack | All rights reserved |
+| *Cassell's Latin Dictionary*, 1897 | Only checks doubtful long vowels. Nothing from it is in the pack | Public domain |
 | [LEMLAT 3.0](https://github.com/CIRCSE/LEMLAT3) | Only checks the forms. Nothing from it is in the pack | CC BY-NC-SA 4.0, with permission of its author. See [SOURCES.md](../../docs/SOURCES.md) |
 
 The Latin edition of Wiktionary has few entries that are not inflected forms, so it is not used.
@@ -21,6 +24,7 @@ The Latin edition of Wiktionary has few entries that are not inflected forms, so
   *amasset* for *amavisset*, that few tables show.
 - Titles have no long vowels. The field `head` has them.
 - Lewis and Short writes *Juno* and Wiktionary *Iuno*. The article goes under the title of Wiktionary.
+- `fixes.csv` has the corrections. A row stops acting when Wiktionary no longer has the mistake, and the program names it.
 - LEMLAT does not mark long vowels, so it cannot check them. See [QUALITY.md](../../docs/QUALITY.md).
 
 ## Repeat the pack

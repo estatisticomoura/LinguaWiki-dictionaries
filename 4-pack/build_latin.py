@@ -10,6 +10,7 @@ See languages/la/README.md and docs/PACK-FORMAT.md.
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
+import csv
 import gzip
 import html
 import io
@@ -86,8 +87,8 @@ class Wiktionary:
         self.forms = []
         for form in record.get("forms", []):
             tags = form.get("tags", [])
-            word = clean(form.get("form"))
-            if form.get("source") and tags and word not in EMPTY and not {"table-tags", "inflection-template", "class"} & set(tags):
+            word = clean(form.get("form")).lstrip("*")
+            if form.get("source") and not re.search(r"_|û|declension", word) and tags and word not in EMPTY and not {"table-tags", "inflection-template", "class"} & set(tags):
                 tags = sorted(x for x in tags if x != "error-unrecognized-form")
                 rows = [{"form": word, "tags": tags}]
                 if (found := COMPOUND.fullmatch(word)) and f"{found[2]} {found[3]}" in SUM:
@@ -173,6 +174,63 @@ GRAMMAR = set("""a ab abl abs absol acc act ad adj adv advv al and class collect
     foll freq fut gen gerund ib id imper imperf impers in indic inf init instr interj loc masc med n ne neut neutr nom num ob obj of or part
     partt pass perf pers plqpf plup plur poet poss possess prep pres pro pron quod rare rarely reflex rel se si sing sq sub subj subst
     sup supine sync the transf trop usu ut v verb voc with without d""".split())
+
+
+ENDINGS = {
+    "1": ("first declension", "feminine", {"singular": "a ae ae am ā a", "plural": "ae ārum īs ās īs ae"}),
+    "4": ("fourth declension", "masculine", {"singular": "us ūs uī um ū us", "plural": "ūs uum ibus ūs ibus ūs"}),
+    "2 neuter plural": ("second declension", "neuter", {"plural": "a ōrum īs a īs a"}),
+}
+
+
+def read_fixes(path):
+    fixes = defaultdict(list)
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                fixes[row["word"]].append(row)
+    return fixes
+
+
+def correct(article, fix):
+    """Applies one row of fixes.csv. False when Wiktionary no longer has the mistake."""
+    rest, what, old, new = article.rest, fix["what"], fix["old"], fix["new"]
+    if fix["principal"] and rest.get("principal") != fix["principal"]:
+        return False
+    if what in ("gender", "class", "head", "principal"):
+        if what == "gender":
+            if article.pos not in ("noun", "name"):
+                return False
+            others = [x for x in rest.get("features", []) if x not in ("masculine", "feminine", "neuter")]
+            before, after, key = rest.get("features"), [new, *others], "features"
+        else:
+            before, after, key = article.head if what == "head" else rest.get(what), new, what
+        if what == "head":
+            article.head = new
+        rest[key] = after
+        return before != after
+    if what == "table":
+        kind, gender, endings = ENDINGS[old]
+        forms = [{"form": new + ending, "tags": sorted([case, number])} for number, line in endings.items() for case, ending in
+                 zip(("nominative", "genitive", "dative", "accusative", "ablative", "vocative"), line.split())]
+        changed = forms != article.forms
+        article.forms = forms
+        rest |= {"class": kind, "principal": f"{forms[0]['form']}, {forms[1]['form']}", "features": [gender, *(["plural-only"] if len(endings) == 1 and "plural" in endings else [])]}
+        article.head = forms[0]["form"]
+        if article.head != article.word:
+            rest["head"] = article.head
+        return changed
+    before = [x["form"] for x in article.forms], article.head
+    if what.startswith("vowels"):
+        article.head = re.sub("^" + old, new, article.head)
+        rest["head"] = article.head
+        if "principal" in rest:
+            rest["principal"] = re.sub(r"\b" + old, new, rest["principal"])
+        if what == "vowels":
+            rest.pop("pronunciations", None)
+        old = "^" + old
+    article.forms = [x | {"form": form} for x in article.forms if (form := re.sub(old, new, x["form"]))]
+    return before != ([x["form"] for x in article.forms], article.head)
 
 
 def grammatical(text):
@@ -265,7 +323,7 @@ def move(article, titles, common):
         article.word = chosen
 
 
-def contracted(archive, words, surface):
+def contracted(archive, words, surface, corrected):
     """Forms such as amasset, for amavisset. Wiktionary has a page for each, but few tables show them."""
     added = 0
     with zipfile.ZipFile(archive) as source, source.open("en-forms.jsonl.gz") as packed, gzip.open(packed) as stream:
@@ -277,7 +335,8 @@ def contracted(archive, words, surface):
             for found in INFLECTION.finditer(section):
                 parts = [x for x in found[1].split("|") if "=" not in x]
                 lemma = bare(clean(re.sub(r"[\[\]]|#.*", "", parts[0])))
-                if lemma in surface.get(fold(title), ()):
+                # The page of a wrong form is as wrong as the table.
+                if lemma in corrected or lemma in surface.get(fold(title), ()):
                     continue
                 verbs = [x for x in words.get(lemma, ()) if x.pos == "verb" and x.forms]
                 for group in "|".join(parts[2:]).split("|;|"):
@@ -298,6 +357,20 @@ def build(archive, dictionary, settings, target, only=None):
         articles = [Wiktionary(json.loads(line)) for line in io.TextIOWrapper(stream, encoding="utf-8")]
     if only:
         articles = [x for x in articles if x.word in only]
+    fixes = read_fixes(ROOT / "languages/la/fixes.csv")
+    done = set()
+    for article in articles:
+        if article.senses:
+            for number, fix in enumerate(fixes.get(article.word, ())):
+                if correct(article, fix):
+                    done.add((article.word, number))
+    stats["corrections"] = len(done)
+    if not only:
+        stats["corrections without effect"] = sum(map(len, fixes.values())) - len(done)
+        for word, rows in fixes.items():
+            for number, fix in enumerate(rows):
+                if (word, number) not in done:
+                    print("no effect:", word, fix["what"], fix["old"], fix["new"], file=sys.stderr)
     words, titles = defaultdict(list), defaultdict(list)
     for article in articles:
         if article.senses:
@@ -316,7 +389,7 @@ def build(archive, dictionary, settings, target, only=None):
                     if " " not in form["form"] and bare(form["form"]) != article.word:
                         found[fold(form["form"])].add(article.word)
         return found
-    stats["contracted forms"] = contracted(archive, words, surfaces())
+    stats["contracted forms"] = contracted(archive, words, surfaces(), fixes.keys())
     surface = surfaces()
     old = list(lewis_short(dictionary))
     if only:

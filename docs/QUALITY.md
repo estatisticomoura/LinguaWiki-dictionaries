@@ -62,6 +62,20 @@ Czech has no reference dictionary here, so its forms were only compared between 
 - The tables of 23,786 words were compared with the forms that LEMLAT gives for them, without long vowels. 23,598 agree, or 99.2%.
 - The gender agrees in 12,224 nouns and differs in 132.
 - English Wiktionary also has a page for most forms. 850,141 cells agree with these pages and 709 differ.
-- The differences are not corrected yet. Some are mistakes of Wiktionary, some of LEMLAT, and some are only variants.
-- **Nobody has checked the long vowels**, which LEMLAT does not record.
+- The entries were also compared with two printed dictionaries, Gaffiot (French, in the digital edition of 2016) and Lewis and Short:
+  17,500 genders and the declension of 16,000 nouns. A third check looked for tables that contradict their own entry.
+- [`fixes.csv`](../languages/la/fixes.csv) has the corrections, for 220 titles: genders and declensions where both dictionaries agree against Wiktionary,
+  and slips such as the table of *allevator*, which had the forms of *absolutor*.
+- When a source has the other gender too, nothing was changed: *anagyros, chersos, damalio, dipsacos, holcus, lygos, penelops, ramex*.
+- **Long vowels**: LEMLAT does not record them. Those of 27,830 titles were compared with Gaffiot and Lewis and Short, and 325 titles, or 1.2%, have
+  a vowel where both disagree with Wiktionary. The old dictionaries are sometimes wrong too, so a third one decided: the *Dicionário de
+  Latim-Português* of Porto Editora (2nd edition, 2001). It has the same words for 140 of the doubtful titles.
+  Where the three agree, Wiktionary was corrected, for 68 titles, and 14 words of the same families followed. Where the third agrees with Wiktionary, or
+  leaves the vowel without a mark, nothing was changed: *carpinus, Atella, rubrica, tredecim*. It is only a check, and nothing from it is in the pack.
+- *Cassell's Latin Dictionary* (1897) was a fourth check, for 40 of these 68 titles. It agrees in 37, has no mark in *Ambivareti* and *scazon*, and has a short
+  vowel in *tribunicius*. It is of the time of Lewis and Short, so it does not decide alone. With it, ten more titles were corrected where another word
+  of the family, the Greek name or both old dictionaries agree, and Porto Editora says nothing against it: *Damascus, Linus, tago, ravis*.
+- *Baro, colon* and *morositas* were not changed, because Wiktionary distinguishes two words there, nor *deflagro*, because of *flagro*.
+- **Endings**: the long vowels of 1,605,043 forms were compared with the usual ending of their declension or conjugation. 146 words differ.
+  Nearly all are regular exceptions, such as *damus* and the Greek plurals in -es. Five were slips and were corrected, with nine suffixes such as *-ālis*.
 - Lewis and Short is a book of 1879, read by a machine. Its text keeps the mistakes of that reading.
