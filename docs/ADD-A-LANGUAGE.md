@@ -108,10 +108,24 @@ words that are equal in both decides.
 ### 6. Measure, then correct
 
 Hide complete tables, rebuild them and count the differences. Read the differences: many are
-mistakes of the source. Put the certain ones in `fixes.csv`, report them to Wiktionary, and
+mistakes of the source. Put the certain ones in `fixes.csv` and
 keep the doubtful ones out.
 
-### 7. Prove it
+### 7. Look at the recent edits
+
+`extract_pair.py` also writes `lists/recent-edits-EDITION.csv`: the entries whose last edit before the
+dump was undone later, or was anonymous and recent. Look at all of them, the undone ones first. The
+`.jsonl` file has the text before the edit, in the dump and now. Correct in `languages/CODE` what was
+spoiled. **Do it again whenever a dictionary is made from newer dumps.** For Polish, which has its own
+commands, run `python3 1-extract/recent_edits.py --language pl --date DATE`.
+
+### 8. Report the mistakes, at the end
+
+Tell the editors of Wiktionary only when the list has stopped changing. Each source compared and each second opinion
+removes doubtful cases, and a mature list gives less work to the people who check it. One message, with the clearest
+cases first, is better than several. A form that is plainly wrong can be reported at once.
+
+### 9. Prove it
 
 Add the published hash to `languages/CODE/pack.json`. `build.py CODE` must give the same file
 in an empty folder.

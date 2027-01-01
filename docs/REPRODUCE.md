@@ -30,6 +30,9 @@ preferably 16 GB of memory. It takes hours. A graphics card is optional and brin
 python3 1-extract/run_all.py --work ~/LinguaWiki-local --date 20261201 --sgjp-date 20261213
 python3 1-extract/make_base_pack.py --work ~/LinguaWiki-local
 
+#    List the entries that may have been spoiled just before the dump, and look at them.
+python3 1-extract/recent_edits.py --work ~/LinguaWiki-local --language pl --date 20261201
+
 # 2. Fill noun cells from SGJP, PoliMorf and reverse links.
 python3 2-supplement/run_supplement.py --work ~/LinguaWiki-local --downloads ~/Downloads
 ```

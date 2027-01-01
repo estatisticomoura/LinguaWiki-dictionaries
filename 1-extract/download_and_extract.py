@@ -94,7 +94,8 @@ FROZEN = {'pl': [{'name': 'plwiktionary-20261201-pages-articles-multistream.xml.
          'sha1': '52917e915a45cc0496be5f6a44153ba2e15fa0d0',
          'sha256': 'fd5b9b1a20e0aad84b05a5a26b918e92301384ef9b5df0dc6dfa30b545aec9d1',
          'size': 12464452}]}
-UA = "LinguaWiki-local-builder/1.0 (local Wikimedia dump processing)"
+# Wikimedia answers 200 questions a minute to a program that says how to reach its author, and 10 to the others.
+UA = "LinguaWiki-dictionaries/1.0 (https://github.com/estatisticomoura/LinguaWiki-dictionaries) Python-urllib"
 MIB = 1024**2
 GIB = 1024**3
 

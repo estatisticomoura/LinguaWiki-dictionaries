@@ -33,9 +33,21 @@ The last line also counts words that have only a singular or only a plural.
 
 - **No native speaker has reviewed the result.**
 - Definitions were not reviewed. They are as good as the Wiktionary articles.
+- The published packs were made before the check of recent edits below existed.
 - Gaps in verbs, adjectives, pronouns and numerals are not filled by the engine.
 - The mistakes found were compared with SGJP, which can also be wrong or stricter than usage.
 - Extraction from wiki text is never perfect. Unusual templates may lose information.
+
+## Vandalism
+
+A dump keeps the last version of each page, even one that somebody spoiled an hour before and that
+was put right an hour later. `1-extract/recent_edits.py` lists the entries whose last edit before
+the dump was undone afterwards, and those whose last edit was anonymous and only a few days old. A
+person looks at the list, and a spoiled entry is corrected before the pack is made. It is a step of
+every new dictionary and of every new version of an old one.
+
+It cannot see a wrong edit that nobody noticed, or one followed by another edit before the dump. An
+undone edit is often an honest mistake, so the list is not a list of vandals, and it names nobody.
 
 ## Mistakes found in the sources
 
@@ -64,7 +76,7 @@ Czech has no reference dictionary here, so its forms were only compared between 
 - English Wiktionary also has a page for most forms. 850,141 cells agree with these pages and 709 differ.
 - The entries were also compared with two printed dictionaries, Gaffiot (French, in the digital edition of 2016) and Lewis and Short:
   17,500 genders and the declension of 16,000 nouns. A third check looked for tables that contradict their own entry.
-- [`fixes.csv`](../languages/la/fixes.csv) has the corrections, for 220 titles: genders and declensions where both dictionaries agree against Wiktionary,
+- [`fixes.csv`](../languages/la/fixes.csv) has the corrections, for 218 titles: genders and declensions where both dictionaries agree against Wiktionary,
   and slips such as the table of *allevator*, which had the forms of *absolutor*.
 - When a source has the other gender too, nothing was changed: *anagyros, chersos, damalio, dipsacos, holcus, lygos, penelops, ramex*.
 - **Long vowels**: LEMLAT does not record them. Those of 27,830 titles were compared with Gaffiot and Lewis and Short, and 325 titles, or 1.2%, have

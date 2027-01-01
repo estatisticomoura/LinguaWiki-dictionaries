@@ -29,6 +29,7 @@ import download_and_extract as base
 from language import load
 from progress_bar import Bar
 from progress_display import extraction_status
+import recent_edits
 
 FOLDER = Path(__file__).resolve().parent
 PART = 200    # pages read by one process at a time
@@ -254,6 +255,15 @@ def main():
         base.log("5/5 Comparison of the editions" if len(editions) == 2 else "5/5 Result")
         records = [work / f"{edition}-records" / "direct.jsonl.gz" for edition in editions]
         lists = work / "lists"
+        base.log("Edits made just before the dumps")
+        report["recent edits"] = {}
+        for edition in editions:
+            try:
+                report["recent edits"][edition] = recent_edits.run(
+                    [path for path, _ in files[edition]], edition, options.language, settings["dumps"], workers, lists)
+            except OSError as error:    # the site may be down, and the extraction is still good
+                report["recent edits"][edition] = {"error": str(error)}
+                base.log(f"  {edition}: not checked. {error}")
         failure = subprocess.run([sys.executable, FOLDER / "compare_editions.py", *records, "--language", options.language,
                                   "--out", lists]).returncode if len(records) == 2 else 0
         base.write_json(work / "report.json", report)

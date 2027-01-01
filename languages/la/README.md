@@ -1,7 +1,7 @@
 # Latin
 
-The first pack was made on 30 December 2026: 85,904 titles, 94,365 definitions of Wiktionary, 51,645 articles of
-Lewis and Short and 1,961,300 inflected forms, in 40 MB.
+The pack of 31 December 2026 has 238 corrections. It has 85,904 titles, 94,365 definitions of Wiktionary, 51,645 articles of
+Lewis and Short and 1,961,192 inflected forms, in 40 MB.
 
 ## Sources
 
@@ -20,11 +20,15 @@ The Latin edition of Wiktionary has few entries that are not inflected forms, so
 
 - The two works are never mixed. 21,490 titles are only in Lewis and Short.
 - English Wiktionary has more than 800,000 pages that only say of which word the title is a form. They are not read as
-  entries. Their text is kept in `en-forms.jsonl.gz`, to check the tables and to find 35,581 contracted forms, such as
+  entries. Their text is kept in `en-forms.jsonl.gz`, to check the tables and to find 35,531 contracted forms, such as
   *amasset* for *amavisset*, that few tables show.
 - Titles have no long vowels. The field `head` has them.
 - Lewis and Short writes *Juno* and Wiktionary *Iuno*. The article goes under the title of Wiktionary.
 - `fixes.csv` has the corrections. A row stops acting when Wiktionary no longer has the mistake, and the program names it.
+- The extractor takes the last line of a quotation for a transcription in Latin letters, as if the word were Greek. The program puts
+  it back in 1,743 quotations. In the older ones, the line before it is only the name of the author, and the quotation replaces it.
+- Lewis and Short also mark some vowels that are only long by position. Wiktionary marks those long by nature. An editor of
+  Wiktionary showed it with *zaplūtus*, from Greek ζᾰ-, and the same holds for *scazōn*. Both corrections were withdrawn.
 - LEMLAT does not mark long vowels, so it cannot check them. See [QUALITY.md](../../docs/QUALITY.md).
 
 ## Repeat the pack

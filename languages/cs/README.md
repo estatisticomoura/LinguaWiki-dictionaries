@@ -35,6 +35,7 @@ python3 1-extract/extract_pair.py --language cs
 | `lists/probable-errors-cs.csv`, `lists/probable-errors-en.csv` | Forms that are probably wrong. A person has to check each one before reporting it |
 | `lists/undecided.csv` | The editions disagree and nothing decides |
 | `lists/different-tables.csv` | So many differences that they are probably two words |
+| `lists/recent-edits-cs.csv`, `lists/recent-edits-en.csv` | Entries that may have been spoiled just before the dump |
 | `report.json` | Files used, counts and problems of the extraction |
 
 Then build the pack from the ZIP file, in about a minute:

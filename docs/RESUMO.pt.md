@@ -44,7 +44,7 @@ edições. Os erros claros, 475 formas, foram corrigidos depois de uma segunda c
 
 Ele traz a parte latina do Wikcionário em inglês e o dicionário de Lewis e Short, de 1879, lado a lado e sem misturar os textos.
 O LEMLAT, com autorização do autor, serviu só para conferir as formas: nada dele está no dicionário.
-As declinações, os gêneros e parte das vogais longas foram comparados com dicionários impressos, o que levou a 240 correções. O processo está em
+As declinações, os gêneros e parte das vogais longas foram comparados com dicionários impressos, o que levou a 238 correções. O processo está em
 [languages/la/README.md](../languages/la/README.md).
 
 ## Outros idiomas
@@ -60,6 +60,10 @@ Escondendo tabelas completas e pedindo ao programa que as refizesse, 99,87% das 
 previstas para palavras simples fora do SGJP e 99,14% das previstas para expressões
 coincidiram com o Wikcionário. Isso mede concordância, não verdade, e **nenhum falante nativo
 revisou o resultado**. Os limites estão em [QUALITY.md](QUALITY.md).
+
+Em cada dicionário novo, e sempre que um antigo é refeito com cópias mais recentes, o programa lista
+os verbetes que podem ter sofrido vandalismo pouco antes da cópia: aqueles cuja última edição foi
+desfeita depois, ou foi anônima e recente. Uma pessoa confere a lista.
 
 ## O que você pode fazer
 

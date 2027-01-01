@@ -48,6 +48,7 @@ For any other language:
 | Program | What it does |
 |---|---|
 | **`extract_pair.py`** | Downloads and reads both editions of a language and writes one ZIP file |
+| **`recent_edits.py`** | Lists the entries that may have been vandalised just before the dump. `extract_pair.py` runs it. For Polish it is run by hand |
 | `compare_editions.py` | Lists the forms that are probably wrong in each edition |
 | `tables_cs.py` | Reads the tables of Czech Wiktionary |
 

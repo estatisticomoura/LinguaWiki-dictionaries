@@ -69,6 +69,29 @@ def unquoted(text):
     return text
 
 
+ENGLISH = set("the of and to for with by this that you he was were from them their are have not who which him our your she".split())
+REMARK = re.compile(r"translat|edited|quoted|corrected|apud |senarius|septenarius|DMLBS|Source", re.I)
+
+
+def in_english(text):
+    return len([word for word in re.findall(r"[a-z]+", text.lower()) if word in ENGLISH]) > 1
+
+
+def quotation(text, last, meaning, dated):
+    """The words quoted and what they mean.
+
+    The extractor takes the last line of a quotation for its transcription in Latin letters, as if it were Greek.
+    In the older quotations, with no source of their own, the line before it names the author instead.
+    """
+    if not last or last in text or REMARK.search(last) or REMARK.search(text):
+        return text, meaning
+    if in_english(last):
+        return (text, last) if not meaning and not in_english(text) else (text, meaning)
+    if not meaning or in_english(text):
+        return text, meaning
+    return (f"{text} {last}" if dated else last), meaning
+
+
 class Wiktionary:
     """One record of English Wiktionary."""
     edition = "en"
@@ -150,8 +173,9 @@ class Wiktionary:
         item = {"definition": definition, "sense_index": str(number)}
         examples = []
         for example in sense.get("examples", []):
-            text = unquoted(clean(example.get("text")))
-            meaning = unquoted(clean(example.get("english") or example.get("translation")))
+            text, meaning = quotation(clean(example.get("text")), clean(example.get("roman")),
+                                      clean(example.get("english") or example.get("translation")), bool(example.get("ref")))
+            text, meaning = unquoted(text), unquoted(meaning)
             if text and not text.startswith(("Synonym", "Antonym", "Near-synonym", "Coordinate term", "Hypernym", "Hyponym")):
                 line = text + (f"\n“{meaning}”" if meaning and "please add" not in meaning else "")
                 if {"text": line} not in examples:

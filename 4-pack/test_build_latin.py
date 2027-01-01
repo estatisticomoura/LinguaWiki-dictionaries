@@ -63,6 +63,12 @@ class LatinTest(unittest.TestCase):
     def fix(self, what, old, new, principal=""):
         return {"what": what, "old": old, "new": new, "principal": principal}
 
+    def test_the_last_line_of_a_quotation_is_kept(self):
+        self.assertEqual(L.quotation("Bene facis,", "meritō tē amō.", "I'm obliged to you.", True), ("Bene facis, meritō tē amō.", "I'm obliged to you."))
+        self.assertEqual(L.quotation("Vergilius, Aeneis, Book V", "Superanda omnis fortuna ferendo est.", "Bear it.", False)[0], "Superanda omnis fortuna ferendo est.")
+        self.assertEqual(L.quotation("oppida Carmaniae Zetis", "the towns of Carmania and the rest", "", True)[1], "the towns of Carmania and the rest")
+        self.assertEqual(L.quotation("Quid agis?", "trochaic septenarius", "What?", True)[0], "Quid agis?")
+
     def test_a_table_is_built_again(self):
         article = self.article()
         self.assertTrue(L.correct(article, self.fix("table", "1", "tenāci")))
